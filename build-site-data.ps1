@@ -3,7 +3,9 @@
 #   powershell -ExecutionPolicy Bypass -File .\build-site-data.ps1
 
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$files = Get-ChildItem -Path $root -Recurse -File -Filter *.md | Sort-Object FullName
+$files = Get-ChildItem -Path $root -Recurse -File -Filter *.md |
+    Where-Object { $_.FullName -notmatch '\\_private\\' } |
+    Sort-Object FullName
 
 $docs = @()
 foreach ($f in $files) {

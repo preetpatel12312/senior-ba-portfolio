@@ -1,7 +1,7 @@
 # Senior Business Analyst Portfolio
 
 > **Author:** **Preet Patel** — Senior Business Analyst & Project Manager  
-> **Contact:** [preetpatel12312@gmail.com](mailto:preetpatel12312@gmail.com) · [LinkedIn](https://www.linkedin.com/in/preet-patel-018077248) · [GitHub](https://github.com/preetpatel12312) · [Live Portfolio Site](https://preetpatel12312.github.io/senior-ba-portfolio/)  
+> **Contact:** [preetpatel12312@gmail.com](mailto:preetpatel12312@gmail.com) · [LinkedIn](https://www.linkedin.com/in/preet-patel-018077248) · [GitHub](https://github.com/preetpatel12312) · [Live Portfolio Site](https://preetpatel12312.github.io/senior-ba-portfolio/) · [About & Resume](about/resume.md)  
 > **Disclaimer:** Both *InstantPay Shield* (*Northstar Commercial Bank*) and *CareBridge Verify* (*CareBridge Health*) are fictional, sanitized portfolio case studies created to demonstrate end-to-end Senior Business Analysis deliverables in regulated environments. No proprietary employer, client, or patient/customer data is disclosed.
 
 ---
