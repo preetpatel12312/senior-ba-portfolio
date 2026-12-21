@@ -1,7 +1,7 @@
 # Tailored Resume & LinkedIn Copy — Preet Patel
 
 > **Privacy Note:** Your phone number is intentionally **omitted** from this public portfolio copy (keep it only on your private PDF resume).  
-> **Portfolio Links:** [GitHub Repo](https://github.com/preetpatel12312/senior-ba-portfolio-fintech) · [Live Interactive Site](https://preetpatel12312.github.io/senior-ba-portfolio-fintech/)
+> **Portfolio Links:** [GitHub Repo](https://github.com/preetpatel12312/senior-ba-portfolio) · [Live Interactive Site](https://preetpatel12312.github.io/senior-ba-portfolio/)
 
 ---
 
@@ -58,9 +58,9 @@ Senior Business Analyst & Project Manager | US Healthcare (HIPAA), Pharma & Regu
 
 ### Portfolio Project Entry *(Keep Clearly Separate Under "Projects / Portfolio")*
 
-**InstantPay Shield — End-to-End Senior BA Reference Portfolio (FinTech / Commercial Banking)**  
-*Independent Case Study · Live Site: https://preetpatel12312.github.io/senior-ba-portfolio-fintech/*
-* Authored **22 cross-referenced Senior BA artifacts** spanning **6 delivery phases** (Hybrid Agile + Regulated Governance): Business Case (\$2.65M CapEx, \$4.06M Base 3-yr NPV @ 10% WACC), BRD/FRD/NFRs, Story Map & Gherkin ACs, BPMN/UML/Wireframes, STM/ERD/OpenAPI specs, RTM, RAID, Change Request (`CR-004`), UAT (16 scenarios), SOPs, and 90-day PIR.
+**Selected BA Portfolio — CareBridge Verify (US Healthcare/HIPAA) & InstantPay Shield (FinTech)**  
+*Independent Reference Case Studies · Live Site: https://preetpatel12312.github.io/senior-ba-portfolio/*
+* Authored **30 cross-referenced Senior BA artifacts** across two regulated-domain case studies (**US Healthcare / HIPAA, UHC & Availity X12 270/271** + **FinTech SME Lending, KYB/AML & FedNow/ACH**): Business Cases (`$3.44M` & `$4.06M` Base 3-yr NPV @ 10% WACC), BRD/FRD/NFRs, Gherkin User Stories, BPMN/UML/Wireframes, EDI/STM/ERD/OpenAPI specs, RTM, RAID, Change Requests, UAT, SOPs, and 90-day PIRs.
 * Highlighted regulated-domain craft transferable directly from HIPAA/payer systems: **policy-decoupled decision tables** (KYB/AML & credit), **idempotent API disbursement flows** (safe `504` timeout reconciliation), and **100% end-to-end traceability** (`OBJ → BR → FR/US → API → UAT`).
 
 ---
@@ -85,11 +85,10 @@ Highlights from my work:
 • Managed 50+ domestic & international clients across 10+ countries (incl. 10+ enterprise accounts with 100+ users each) and trained 150+ users.
 • Owned full-lifecycle ERP, CRM & HRMS suites, OCR document automation, and LMS rollouts — plus cross-branch operations across 70+ logistics locations.
 
-Featured Senior BA Portfolio (22-Artifact Case Study — Interactive Site):
-→ InstantPay Shield (FinTech SME Lending, KYB/AML & Instant Payments):
-https://preetpatel12312.github.io/senior-ba-portfolio-fintech/
-→ GitHub Source:
-https://github.com/preetpatel12312/senior-ba-portfolio-fintech
+Featured Senior BA Portfolio (30 Artifacts · Two Regulated-Domain Case Studies):
+→ CareBridge Verify (US Healthcare, HIPAA, UHC & Availity X12 270/271) + InstantPay Shield (FinTech, KYB/AML & FedNow/ACH)
+→ Live Site: https://preetpatel12312.github.io/senior-ba-portfolio/
+→ GitHub Source: https://github.com/preetpatel12312/senior-ba-portfolio
 
 Core Toolkit: BRD · FRD/NFR · User Stories (Gherkin) · BPMN & UML · API Specs & Postman · Decision Tables · Data Mapping (STM) & ERD · RTM / RAID / Change Control · UAT · Jira · Confluence · Sentry · Balsamiq
 
@@ -99,10 +98,10 @@ Reach me: preetpatel12312@gmail.com
 ```
 
 ### LinkedIn "Featured" Section *(Pin Both!)*
-1. **Link:** `https://preetpatel12312.github.io/senior-ba-portfolio-fintech/`  
-   *Title:* `Senior BA Portfolio — 22 End-to-End Artifacts (Interactive Site)`
-2. **Link:** `https://github.com/preetpatel12312/senior-ba-portfolio-fintech`  
-   *Title:* `GitHub — InstantPay Shield (BRD, FRD, UML, API, RTM, UAT & PIR)`
+1. **Link:** `https://preetpatel12312.github.io/senior-ba-portfolio/`  
+   *Title:* `Senior BA Portfolio — 30 End-to-End Artifacts (US Healthcare & FinTech)`
+2. **Link:** `https://github.com/preetpatel12312/senior-ba-portfolio`  
+   *Title:* `GitHub — Senior BA Portfolio (BRD, FRD, UML, X12/API, RTM, UAT & PIR)`
 
 ---
 
