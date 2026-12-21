@@ -636,7 +636,11 @@
       const GROUP_LABELS = {
         '00-overview': 'Portfolio Overview',
         'about': 'About & Resume',
-        'case-study-02-us-healthcare': '★ Case Study 2 · US Healthcare (HIPAA)',
+        'case-study-02-us-healthcare': 'CS2 · US Healthcare (HIPAA)',
+        'case-study-03-pharma-saas-ocr': 'CS3 · Pharma SaaS, OCR & LMS',
+        'case-study-04-ai-prior-auth-copilot': 'CS4 · AI Prior Auth (HIPAA)',
+        'case-study-05-enterprise-erp-hrms': 'CS5 · Enterprise ERP & HRMS',
+        'case-study-06-product-analytics-sql': 'CS6 · SQL & Product Analytics',
         '01-strategy-and-initiation': 'CS1 · 1 · Strategy & Initiation',
         '02-requirements-and-product-definition': 'CS1 · 2 · Requirements & Rules',
         '03-process-modeling-and-ux': 'CS1 · 3 · Process, UML & UX',
@@ -915,10 +919,10 @@
 
         appEl.innerHTML = `
           <section class="hero">
-            <div class="hero-eyebrow">● 4.5+ Yrs · US Healthcare (HIPAA), Pharma & Enterprise IT · 30 BA Artifacts</div>
+            <div class="hero-eyebrow">● 4.5+ Yrs · 6 Case Studies · 47 Integrated BA Artifacts</div>
             <h1>Preet Patel<br/><span style="color:var(--accent);">Senior Business Analyst & PM</span></h1>
             <p>
-              <strong>4.5+ years</strong> delivering regulated platforms (HIPAA telemedicine, UHC & Availity payer APIs, Pharma SaaS for 50+ global clients, ERP/CRM/HRMS). Explore two independent, end-to-end Senior BA case studies below: <strong>CareBridge Verify</strong> (US Healthcare / HIPAA) and <strong>InstantPay Shield</strong> (FinTech / Commercial Banking) — traceable from <code>OBJ</code> → <code>BR</code> → <code>FR/US</code> → <code>Rule/API</code> → <code>UAT</code> → <code>90-Day PIR</code>.
+              <strong>4.5+ years</strong> delivering regulated platforms (HIPAA telemedicine, UHC & Availity payer APIs, Pharma SaaS for 50+ global clients, ERP/CRM/HRMS). Explore <strong>six end-to-end Senior BA case studies</strong> spanning FinTech, US Healthcare/HIPAA, Global Pharma SaaS/OCR, AI Governance, Enterprise ERP/HRMS, and SQL Product Analytics.
             </p>
             <div class="contact-pills">
               <a class="pill" href="mailto:preetpatel12312@gmail.com">✉ preetpatel12312@gmail.com</a>
@@ -951,17 +955,37 @@
             </div>
           </section>
 
-          <h2 class="section-heading">Two Regulated-Domain Case Studies</h2>
-          <div class="card-grid-2" style="margin-bottom:24px;">
+          <h2 class="section-heading">Six Distinct Case Studies (47 Artifacts)</h2>
+          <div class="card-grid-3" style="margin-bottom:24px;">
             <div class="card" data-open="case-study-02-us-healthcare/00-healthcare-overview.md" style="border-color:rgba(16,185,129,0.45);">
-              <span class="card-tag">★ New · US Healthcare / HIPAA (8 Artifacts)</span>
-              <h3>CareBridge Verify — Telemedicine & Payer APIs</h3>
-              <p>UHC Direct API + Availity X12 270/271 eligibility, HIPAA §164.312 safeguards, BAA gate, COB (HC-CR-002), Break-the-Glass, multi-tenant RLS &amp; 90-day PIR ($3.44M Base NPV).</p>
+              <span class="card-tag">CS2 · US Healthcare / HIPAA (8)</span>
+              <h3>CareBridge Verify</h3>
+              <p>UHC Direct API + Availity X12 270/271, BAA gate, COB, Break-the-Glass, multi-tenant RLS &amp; 90-day PIR ($3.44M Base NPV).</p>
             </div>
             <div class="card" data-open="01-strategy-and-initiation/01-business-case.md">
-              <span class="card-tag">FinTech / Banking (22 Artifacts)</span>
-              <h3>InstantPay Shield — SME Lending & Instant Payments</h3>
-              <p>KYB/AML/FinCEN CDD, versioned credit decision tables, FedNow/RTP + ACH idempotent payouts, STM/ERD/OpenAPI specs, RTM, CR-004 &amp; 90-day PIR ($4.06M Base NPV).</p>
+              <span class="card-tag">CS1 · FinTech / Banking (22)</span>
+              <h3>InstantPay Shield</h3>
+              <p>KYB/AML/FinCEN CDD, decision tables, FedNow/RTP + ACH idempotency, STM/ERD/OpenAPI, RTM, CR-004 &amp; PIR ($4.06M NPV).</p>
+            </div>
+            <div class="card" data-open="case-study-03-pharma-saas-ocr/00-overview.md">
+              <span class="card-tag">CS3 · Pharma SaaS / OCR (5)</span>
+              <h3>PharmaField IQ</h3>
+              <p>RICE prioritization, 10-country compliance config, OCR HITL eval rubric, duplicate receipt hashing &amp; LMS rollout.</p>
+            </div>
+            <div class="card" data-open="case-study-04-ai-prior-auth-copilot/00-overview.md">
+              <span class="card-tag">CS4 · AI Governance / HIPAA (4)</span>
+              <h3>MedAssist Copilot</h3>
+              <p>Grounded RAG, PHI redaction, 300-case Gold Set eval, prompt-injection defense &amp; token cost vs. nurse labor ROI.</p>
+            </div>
+            <div class="card" data-open="case-study-05-enterprise-erp-hrms/00-overview.md">
+              <span class="card-tag">CS5 · ERP / HRMS & Payroll (4)</span>
+              <h3>CoreOps Unified</h3>
+              <p>Weighted RFP scorecard, 8×14 RBAC / SoD matrix, payroll/shift/leave rules &amp; parallel cutover ($0.00 variance).</p>
+            </div>
+            <div class="card" data-open="case-study-06-product-analytics-sql/00-overview.md">
+              <span class="card-tag">CS6 · SQL / Analytics (4)</span>
+              <h3>PulseOps BI</h3>
+              <p>Production SQL (CTEs, window functions), cohort churn, A/B experiment spec, dashboard wireframe &amp; exec memo.</p>
             </div>
           </div>
 

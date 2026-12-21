@@ -6,12 +6,16 @@
 
 ---
 
-## Featured Case Studies (30 Integrated Artifacts)
+## Featured Case Studies (47 Integrated Artifacts · 6 Distinct Domains)
 
-| Case Study | Domain | Focus & Key Artifacts | Headline Outcomes (90-Day PIR) |
+| Case Study | Domain | Focus & Unique BA Artifacts | Headline Outcomes (Illustrative PIR) |
 | :--- | :--- | :--- | :--- |
-| **[Case Study 1: InstantPay Shield](#flagship-case-study-1-instantpay-shield)** *(22 docs)* | **FinTech / Commercial Banking** | Digital SME lending, KYB/AML/FinCEN CDD, credit rules engine, FedNow/RTP + ACH idempotent payouts, STM/ERD/API, RTM & UAT | **3.4 hrs** STP (from 9.2d) · **19%** abandonment · **0.6%** audit defect · **\$4.06M** Base NPV (@ 10%) |
-| **[Case Study 2: CareBridge Verify](case-study-02-us-healthcare/00-healthcare-overview.md)** *(8 docs)* | **US Healthcare / HIPAA & Payer APIs** | Telemedicine eligibility, **UHC Direct API + Availity X12 270/271**, BAA onboarding gate, multi-tenant RLS, COB (`HC-CR-002`), Break-the-Glass | **14 sec** auto-verify (79% share) · **3.1%** denials (from 14.2%) · **0 HIPAA findings** · **\$3.44M** Base NPV (@ 10%) |
+| **[CS1: InstantPay Shield](#flagship-case-study-1-instantpay-shield)** *(22 docs)* | **FinTech / Commercial Banking** | Digital SME lending, KYB/AML, FedNow/ACH idempotency, STM/ERD/API, RTM & UAT | **3.4 hrs** STP · **19%** abandonment · **0.6%** audit defect · **\$4.06M** Base NPV |
+| **[CS2: CareBridge Verify](case-study-02-us-healthcare/00-healthcare-overview.md)** *(8 docs)* | **US Healthcare / HIPAA** | **UHC Direct API + Availity X12 270/271**, BAA gate, COB, Break-the-Glass, RLS | **14 sec** auto-verify (79%) · **3.1%** denials · **0 HIPAA findings** · **\$3.44M** Base NPV |
+| **[CS3: PharmaField IQ](case-study-03-pharma-saas-ocr/00-overview.md)** *(5 docs)* | **Global Pharma SaaS / OCR** | Competitor **RICE** matrix, **10-country config**, OCR HITL eval & **LMS** rollout | **-64%** entry time · **78%** auto-OCR · **8.4%** rework · **94%** LMS completion |
+| **[CS4: MedAssist Copilot](case-study-04-ai-prior-auth-copilot/00-overview.md)** *(4 docs)* | **AI Governance / HealthTech** | Grounded RAG, PHI redaction, **300-case Gold Set**, prompt injection & **Token ROI** | **28 → 9.5 min**/PA · **0** hallucinations/leaks · **\$0.11/PA** vs **\$13.88** freed |
+| **[CS5: CoreOps Unified](case-study-05-enterprise-erp-hrms/00-overview.md)** *(4 docs)* | **Enterprise ERP / HRMS** | **Weighted RFP scorecard**, 8×14 **RBAC / SoD matrix**, Payroll rules & parallel cutover | **\$0.00** parallel variance · **1.5d** payroll close · **-82%** ghost IT assets |
+| **[CS6: PulseOps BI](case-study-06-product-analytics-sql/00-overview.md)** *(4 docs)* | **SQL / Product Analytics** | **Production SQL** (CTEs, `PERCENTILE_CONT`), **A/B experiment** & Exec Memo | **3.2×** churn gap diagnosed · **\$250K–\$390K/yr** value · `EXP-014` spec |
 
 ---
 
