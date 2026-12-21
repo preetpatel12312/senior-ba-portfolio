@@ -56,12 +56,12 @@ Results-driven **Senior Business Analyst & Project Manager** with **4.5+ years**
 ## Independent Reference Portfolio *(6 Case Studies · 47 Integrated Artifacts)*
 *Sanitized, fictional case studies published to demonstrate end-to-end Senior Business Analysis deliverables across regulated and enterprise domains (all financial metrics below are illustrative case-study projections).*
 
-* **[CareBridge Verify — US Healthcare, HIPAA & Payer APIs](../case-study-02-us-healthcare/00-healthcare-overview.md)** *(8 artifacts)* — Hybrid Availity X12 270/271 + Direct UHC API, HIPAA `§ 164.312` safeguards, BAA gate, COB, Break-the-Glass, multi-tenant RLS, UAT & PIR *(illustrative NPV: \$3.44M)*.
-* **[InstantPay Shield — FinTech SME Lending & Instant Payments](../01-strategy-and-initiation/01-business-case.md)** *(22 artifacts)* — 6-phase suite spanning Business Case *(illustrative NPV: \$4.06M)*, BRD/FRD/NFRs, Gherkin stories, decision tables, BPMN/UML, STM/ERD/OpenAPI, RTM, RAID, CR-004, UAT & PIR.
-* **[PharmaField IQ — Global Pharma SaaS, OCR & LMS](../case-study-03-pharma-saas-ocr/00-overview.md)** *(5 artifacts)* — Competitor RICE prioritization, 10-country compliance config matrix, OCR HITL evaluation spec, and regional LMS rollout.
-* **[MedAssist Copilot — HIPAA-Safe AI Prior Auth Assistant](../case-study-04-ai-prior-auth-copilot/00-overview.md)** *(4 artifacts)* — Grounded RAG + PHI redaction, 300-case Gold-Set eval rubric, prompt-injection defense, and token-cost vs. nurse-time ROI.
-* **[CoreOps Unified — Enterprise ERP / HRMS & Payroll](../case-study-05-enterprise-erp-hrms/00-overview.md)** *(4 artifacts)* — Weighted RFP scorecard, 8×14 RBAC/SoD matrix, payroll/overtime/shift rules, and parallel-run cutover runbook (`\$0.00` variance).
-* **[PulseOps BI — SQL Funnel, Churn & A/B Experiment](../case-study-06-product-analytics-sql/00-overview.md)** *(4 artifacts)* — Production SQL (CTEs, window functions), A/B experiment design, executive dashboard wireframe, and insights memo.
+* **[CS1: InstantPay Shield — FinTech SME Lending & Instant Payments](../01-strategy-and-initiation/01-business-case.md)** *(22 artifacts)* — 6-phase suite spanning Business Case *(illustrative NPV: \$4.06M)*, BRD/FRD/NFRs, Gherkin stories, decision tables, BPMN/UML, STM/ERD/OpenAPI, RTM, RAID, CR-004, UAT & PIR.
+* **[CS2: CareBridge Verify — US Healthcare, HIPAA & Payer APIs](../case-study-02-us-healthcare/00-healthcare-overview.md)** *(8 artifacts)* — Hybrid Availity X12 270/271 + Direct UHC API, HIPAA `§ 164.312` safeguards, BAA gate, COB, Break-the-Glass, multi-tenant RLS, UAT & PIR *(illustrative NPV: \$3.44M)*.
+* **[CS3: PharmaField IQ — Global Pharma SaaS, OCR & LMS](../case-study-03-pharma-saas-ocr/00-overview.md)** *(5 artifacts)* — Competitor RICE prioritization, 10-country compliance config matrix, OCR HITL evaluation spec, and regional LMS rollout.
+* **[CS4: MedAssist Copilot — HIPAA-Safe AI Prior Auth Assistant](../case-study-04-ai-prior-auth-copilot/00-overview.md)** *(4 artifacts)* — Grounded RAG + PHI redaction, 300-case Gold-Set eval rubric, prompt-injection defense, and token-cost vs. nurse-time ROI.
+* **[CS5: CoreOps Unified — Enterprise ERP / HRMS & Payroll](../case-study-05-enterprise-erp-hrms/00-overview.md)** *(4 artifacts)* — Weighted RFP scorecard, 8×14 RBAC/SoD matrix, payroll/overtime/shift rules, and parallel-run cutover runbook (`\$0.00` variance).
+* **[CS6: PulseOps BI — SQL Funnel, Churn & A/B Experiment](../case-study-06-product-analytics-sql/00-overview.md)** *(4 artifacts)* — Production SQL (CTEs, window functions), A/B experiment design, executive dashboard wireframe, and insights memo.
 
 ---
 
