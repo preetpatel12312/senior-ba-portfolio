@@ -1,12 +1,21 @@
-# Senior Business Analyst Portfolio — FinTech / Commercial Banking
+# Senior Business Analyst Portfolio — Dual-Domain (FinTech + US Healthcare / HIPAA)
 
-> **Author:** **Preet Patel** — Senior Business Analyst  
-> **Contact:** [preetpatel12312@gmail.com](mailto:preetpatel12312@gmail.com) · [LinkedIn](https://www.linkedin.com/in/preet-patel-018077248) · [GitHub](https://github.com/preetpatel12312)  
-> **Disclaimer:** *Northstar Commercial Bank* and *InstantPay Shield* represent a fictional, sanitized portfolio case study created to demonstrate end-to-end Senior Business Analysis deliverables in a regulated banking environment. All figures, policies, and system details are illustrative.
+> **Author:** **Preet Patel** — Senior Business Analyst & Project Manager  
+> **Contact:** [preetpatel12312@gmail.com](mailto:preetpatel12312@gmail.com) · [LinkedIn](https://www.linkedin.com/in/preet-patel-018077248) · [GitHub](https://github.com/preetpatel12312) · [Live Portfolio Site](https://preetpatel12312.github.io/senior-ba-portfolio-fintech/)  
+> **Disclaimer:** Both *InstantPay Shield* (*Northstar Commercial Bank*) and *CareBridge Verify* (*CareBridge Health*) are fictional, sanitized portfolio case studies created to demonstrate end-to-end Senior Business Analysis deliverables in regulated environments. No proprietary employer, client, or patient/customer data is disclosed.
 
 ---
 
-## Flagship Case Study: **InstantPay Shield**
+## Featured Case Studies (30 Integrated Artifacts)
+
+| Case Study | Domain | Focus & Key Artifacts | Headline Outcomes (90-Day PIR) |
+| :--- | :--- | :--- | :--- |
+| **[Case Study 1: InstantPay Shield](#flagship-case-study-1-instantpay-shield)** *(22 docs)* | **FinTech / Commercial Banking** | Digital SME lending, KYB/AML/FinCEN CDD, credit rules engine, FedNow/RTP + ACH idempotent payouts, STM/ERD/API, RTM & UAT | **3.4 hrs** STP (from 9.2d) · **19%** abandonment · **0.6%** audit defect · **\$4.06M** Base NPV (@ 10%) |
+| **[Case Study 2: CareBridge Verify](case-study-02-us-healthcare/00-healthcare-overview.md)** *(8 docs)* | **US Healthcare / HIPAA & Payer APIs** | Telemedicine eligibility, **UHC Direct API + Availity X12 270/271**, BAA onboarding gate, multi-tenant RLS, COB (`HC-CR-002`), Break-the-Glass | **14 sec** auto-verify (79% share) · **3.1%** denials (from 14.2%) · **0 HIPAA findings** · **\$3.44M** Base NPV (@ 10%) |
+
+---
+
+## Flagship Case Study 1: **InstantPay Shield**
 **Digital SME Lending, Automated KYB/KYC & Instant Disbursement Platform**
 
 | Attribute | Summary |
