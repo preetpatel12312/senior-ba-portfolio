@@ -1,51 +1,112 @@
-# Resume Bullets & LinkedIn Profile Assets — Preet Patel
+# Tailored Resume & LinkedIn Copy — Preet Patel
 
-> **Integrity Note:** *InstantPay Shield* is an independent portfolio case study. Present it cleanly under a **Projects / Portfolio** section (never disguise a fictional bank as past employment). For your **Work Experience** bullets, use the structural templates below and swap in your actual employers, scopes, and verified metrics.
-
----
-
-## 1. Portfolio Project Entry (Copy-Paste Ready for Resume)
-
-**InstantPay Shield — FinTech SME Lending & KYB/AML Modernization (End-to-End Senior BA Case Study)**  
-*Hybrid Agile + Regulated Governance · 22 Integrated Artifacts · [GitHub Portfolio Link]*
-* Authored an end-to-end 6-phase BA deliverable suite spanning **Business Case** (\$2.65M CapEx, **\$4.06M Base Case 3-yr NPV @ 10% WACC**, sensitivity analysis), **BRD/FRD/NFR**, **Agile Story Map** (Gherkin ACs), **BPMN/UML/Wireframes**, **STM/ERD/API contracts**, **RTM**, **UAT**, and **90-day PIR**.
-* Designed **policy-decoupled decision tables** (`DT-01`, `DT-02`) for FinCEN CDD/UBO, OFAC/PEP screening, and credit auto-decisioning—incorporating conservative DSCR truncation rules, anti-tipping-off holds, and Reg B adverse action mapping (`AA-01`–`AA-07`).
-* Specified **idempotent real-time disbursement APIs** (FedNow/RTP ≤\$100K + ACH fallback) with a safe `DISBURSEMENT_RECONCILING` state to eliminate double-funding on ambiguous `504` gateway timeouts.
-* Modeled mid-project regulatory change (**`CR-004`** configurable 25%→10% BOI flag) using cost/schedule/compliance impact analysis (\$42K from contingency, 0-day GA slip) and tracked 100% bi-directional traceability across 14 BRs, 18 FRs, 12 NFRs, and 16 UAT scenarios.
+> **Privacy Note:** Your phone number is intentionally **omitted** from this public portfolio copy (keep it only on your private PDF resume).  
+> **Portfolio Links:** [GitHub Repo](https://github.com/preetpatel12312/senior-ba-portfolio-fintech) · [Live Interactive Site](https://preetpatel12312.github.io/senior-ba-portfolio-fintech/)
 
 ---
 
-## 2. Reusable Senior BA Resume Bullet Formulas (Adapt with Your Real Numbers)
-Use the **`Action + Artifact/Domain + Complexity + Quantified Impact`** structure:
-
-* **Strategy & ROI:** *Built Business Case and options analysis (build vs. buy vs. hybrid) for `[program]`, securing `[$X.XM]` funding based on `[X]%` projected NPV/ROI and a `[X]-month` payback window.*
-* **Cycle Time & STP:** *Re-engineered As-Is/To-Be cross-functional workflows (BPMN 2.0) across `[N]` systems, reducing onboarding/processing time from `[X days]` to `[Y hours]` and lowering abandonment from `[A%]` to `[B%]`.*
-* **Compliance & Audit:** *Closed `[N]` regulatory/audit findings (MRAs/observations) by defining structured data models, real-time screening rules, and immutable 7-year audit logs—cutting sample defect rate from `[X%]` to `[<1%]`.*
-* **Rules & Agile Delivery:** *Translated complex credit/policy criteria into versioned decision tables and INVEST user stories with Gherkin ACs, cutting policy change lead time from `[6–8 weeks]` to `[≤3 days]`.*
-* **Data & APIs:** *Authored Source-to-Target Mappings (STM), logical ERDs, and REST API/webhook contracts (OAuth2, idempotency, retry/reconciliation) with zero raw PII leakage and `$0.00` daily reconciliation variance.*
-* **Risk & UAT:** *Led end-to-end UAT across `[N]` stakeholder groups (happy, negative, boundary, RBAC, and failover scenarios), catching `[critical defect]` pre-launch and achieving `0` Sev-1/Sev-2 production escapes.*
+## 1. Quick Resume Audit — What’s Strong vs. Easy High-Impact Fixes
+* **Already Strong:** Clear progression (IT Exec → BA → Senior BA → PM), regulated US Healthcare (**HIPAA, UHC, Availity**), quantified metrics (**40% velocity**, **50+ clients / 10+ countries**, **150+ users trained**, **70+ branches**), and clean Computer Engineering B.E.
+* **3 Quick Wins to Strengthen Your PDF Resume:**
+  1. **Add 1–2 outcome numbers on CHL & ecubix** (even conservative estimates you can defend—e.g., number of modules/users, % faster onboarding, or % reduction in manual entry via OCR).
+  2. **Add a `Selected Portfolio` section** linking your live *InstantPay Shield* site — recruiters love seeing real BRD/FRD/API/UML/RTM artifacts instead of just reading keywords like *"Requirements Documentation."*
+  3. **Tighten overlap wording:** Add a one-line `github.com/preetpatel12312` link in your header right next to LinkedIn, and double-check **IRVx Softwork Labs LLP** end date (`Jul 2026`) vs. your current availability (`Immediate Joiner`) if applying now.
 
 ---
 
-## 3. LinkedIn Headline & About Summary
+## 2. Upgraded Resume Copy *(Copy-Paste Ready)*
 
-### Headline Options
-1. `Senior Business Analyst | FinTech, Digital Lending, Payments & Regulatory Transformation | BRD · FRD · API · SQL · Agile`
-2. `Senior Business Analyst | Turning Complex Banking & Compliance Problems into Auditable, Scalable Products`
+### Header Line
+```text
+PREET PATEL
+Ahmedabad, India | [Your Phone — PDF Only] | preetpatel12312@gmail.com
+linkedin.com/in/preet-patel-018077248 | github.com/preetpatel12312
+Senior Business Analyst & Project Manager | US Healthcare (HIPAA), Pharma & Regulated SaaS | Agile & API Integrations
+```
 
-### Featured / About Section Snippet
-> I’m a **Senior Business Analyst** specializing in bridging executive strategy, regulatory compliance, and engineering delivery. I focus on right-sized documentation that teams can actually execute—from Business Cases and BPMN/UML models to decision tables, API contracts, data mappings, RTM, and UAT.
->
-> **Explore my end-to-end Senior BA Portfolio (*InstantPay Shield* — SME Lending, KYB/AML & Instant Payments):**  
-> 🔗 [https://github.com/preetpatel12312](https://github.com/preetpatel12312)
->
-> **Core Toolkit:** Business Case & ROI Modeling · BRD/FRD/NFR · Agile Epics & Gherkin ACs · Business Rules & Decision Tables · BPMN 2.0 & UML · Data Mapping (STM) & ERD · REST APIs & Idempotency · RTM / RAID / Change Control · UAT & Benefits Realization (PIR)
->
-> 📩 [preetpatel12312@gmail.com](mailto:preetpatel12312@gmail.com)
+### Professional Summary *(Sharp, ATS-Friendly — 4 Lines)*
+> Results-driven **Senior Business Analyst & Project Manager** with **4.5+ years** delivering regulated software platforms across **US Healthcare (HIPAA)**, **Pharma SaaS**, and **Enterprise ERP/CRM**. Led end-to-end implementation of a telemedicine, patient management, and insurance verification platform featuring **UnitedHealthcare (UHC)** and **Availity** payer API integrations, driving a **40% improvement in team velocity and delivery predictability**. Trusted partner to **50+ domestic and international clients across 10+ countries** with **150+ users trained**—translating complex compliance, integration, and business needs into clear, shippable requirements (BRD, FRD, UML, API specs, Agile stories, and UAT).
+
+### Role-by-Role Upgraded Bullets *(Preserves 100% of Your Real Facts)*
+
+**Project Manager | IRVx Softwork Labs LLP** *(Jun 2025 – Jul 2026 · Hybrid · US Healthcare / HealthTech)*
+* Directed end-to-end delivery of a **HIPAA-compliant US Healthcare platform**—owning roadmap, scope, risk register, and release milestones across **Patient Management, Insurance Verification, Telemedicine, Appointment Scheduling, and Medical Report Generation**.
+* Managed third-party **payer API integrations (UnitedHealthcare / UHC & Availity)** to automate real-time eligibility/insurance verification and streamline claims workflows, testing payloads and debugging issues via **Postman** and **Sentry**.
+* Designed and oversaw **broker and organization onboarding workflows**, aligning technical contracts and cross-platform data exchange across stakeholders.
+* Facilitated Scrum/Agile ceremonies across Design, Engineering, and QA, **improving delivery predictability and team velocity by 40%**.
+* Owned requirement elicitation, **Confluence/Jira** documentation, **UAT execution**, presales product demos, and client training across US healthcare stakeholders.
+
+**Senior Business Analyst | Communities Heritage Limited (CHL Group)** *(Mar 2025 – Jun 2025 · On-site)*
+* Promoted to **Senior Business Analyst** to lead cross-functional delivery teams, establish requirement quality and documentation standards, and govern projects **on time and within budget**.
+* Owned end-to-end planning, scope baselines, task allocation, and stakeholder sign-off—acting as the primary bridge between business sponsors and engineering teams.
+
+**Business Analyst | Communities Heritage Limited (CHL Group)** *(Aug 2023 – Feb 2025 · On-site)*
+* Owned full-lifecycle **ERP & CRM** delivery (competitor analysis, BRD/scope definition, functional specs, planning, and rollout) across both **Agile and Waterfall** models.
+* Delivered an integrated **HRMS / Office Management suite** spanning attendance, payroll, shifts, leave, expenses, assets, inventory, order processing, onboarding/offboarding, document generation, parking allocation, and employee compliance.
+* Shipped **Land Management**, **Complaint & Workforce Management**, and **Association/Society/Alumni Management** platforms; defined and coordinated third-party **API integrations** and user stories.
+
+**Business Analyst | Value Chain Solutions (India) Pvt. Ltd. (ecubix)** *(Feb 2022 – Aug 2023 · Pharma & Life Sciences)*
+* Served as Business Analyst for **Pharma SaaS** products centered on **MR (Medical Representative) Reporting**, managing **50+ domestic and international clients** across **10+ countries** (US, Canada, Australia, South Africa, Kenya, Vietnam, Sri Lanka, Caribbean), including **10+ enterprise accounts (100+ users each)**.
+* Conducted **OCR research, implementation, and enhancement** initiatives to automate document data capture, and drove delivery and rollout of a **Learning Management System (LMS)**.
+* Translated regulatory and compliance needs into **Balsamiq prototypes**, user stories, competitor/data analyses, and functional specifications; trained **150+ end users** on-site to accelerate product adoption.
+
+**Information Technology Executive | Tech Route Logistics Pvt. Ltd.** *(Sep 2021 – Jan 2022 · Logistics)*
+* Supported operations across **70+ branches across India**, leveraging operational data to improve efficiency and customer satisfaction across warehouse, inventory, supply chain, and import/export workflows.
+* Delivered branch team training and performance initiatives supporting branch-level sales growth.
 
 ---
 
-## 4. Suggested GitHub Repo Name & Description
-* **Repo Name:** `senior-ba-portfolio-fintech`
-* **Description:** `End-to-end Senior Business Analyst portfolio case study (InstantPay Shield: SME Lending, KYB/AML & FedNow/ACH Disbursement) covering 22 integrated artifacts across Strategy, Requirements, BPMN/UML/UX, STM/ERD/API, RTM/RAID/CR, and UAT/PIR.`
-* **Topics / Tags:** `business-analyst`, `business-analysis`, `fintech`, `banking`, `brd`, `uml`, `bpmn`, `api-specification`, `kyc`, `aml`, `agile`, `portfolio`
+### Portfolio Project Entry *(Keep Clearly Separate Under "Projects / Portfolio")*
+
+**InstantPay Shield — End-to-End Senior BA Reference Portfolio (FinTech / Commercial Banking)**  
+*Independent Case Study · Live Site: https://preetpatel12312.github.io/senior-ba-portfolio-fintech/*
+* Authored **22 cross-referenced Senior BA artifacts** spanning **6 delivery phases** (Hybrid Agile + Regulated Governance): Business Case (\$2.65M CapEx, \$4.06M Base 3-yr NPV @ 10% WACC), BRD/FRD/NFRs, Story Map & Gherkin ACs, BPMN/UML/Wireframes, STM/ERD/OpenAPI specs, RTM, RAID, Change Request (`CR-004`), UAT (16 scenarios), SOPs, and 90-day PIR.
+* Highlighted regulated-domain craft transferable directly from HIPAA/payer systems: **policy-decoupled decision tables** (KYB/AML & credit), **idempotent API disbursement flows** (safe `504` timeout reconciliation), and **100% end-to-end traceability** (`OBJ → BR → FR/US → API → UAT`).
+
+---
+
+## 3. Ready-to-Paste LinkedIn Profile Copy
+
+### Headline Options *(Pick Based on Target Role)*
+1. **Healthcare + BA/PM Focus (Best Fit):**  
+   `Senior Business Analyst & Project Manager | US Healthcare (HIPAA), Payer APIs (UHC, Availity) & Pharma SaaS | Agile (+40% Velocity) | Immediate Joiner`
+2. **Broader Senior BA / FinTech Pivot:**  
+   `Senior Business Analyst & PM | 4.5+ Yrs Regulated Tech (HIPAA Healthcare, Pharma, ERP/CRM) | API Integrations, Agile, BRD/FRD & UAT | Open to Remote/Hybrid`
+
+### LinkedIn "About" Section
+```text
+I turn complex, regulated business requirements into software that actually ships.
+
+Over the past 4.5+ years as a Senior Business Analyst & Project Manager, I’ve delivered enterprise and SaaS platforms across US Healthcare (HIPAA), Pharma & Life Sciences, ERP/CRM/HRMS, and Logistics — bridging executive stakeholders, compliance teams, and engineering squads.
+
+Highlights from my work:
+• Led end-to-end delivery of a HIPAA-compliant US Healthcare platform (Telemedicine, Patient Mgmt, Insurance Verification, Medical Reports) with UnitedHealthcare (UHC) & Availity payer API integrations.
+• Improved delivery predictability and team velocity by 40% across Design, Engineering, and QA through structured Agile practices.
+• Managed 50+ domestic & international clients across 10+ countries (incl. 10+ enterprise accounts with 100+ users each) and trained 150+ users.
+• Owned full-lifecycle ERP, CRM & HRMS suites, OCR document automation, and LMS rollouts — plus cross-branch operations across 70+ logistics locations.
+
+Featured Senior BA Portfolio (22-Artifact Case Study — Interactive Site):
+→ InstantPay Shield (FinTech SME Lending, KYB/AML & Instant Payments):
+https://preetpatel12312.github.io/senior-ba-portfolio-fintech/
+→ GitHub Source:
+https://github.com/preetpatel12312/senior-ba-portfolio-fintech
+
+Core Toolkit: BRD · FRD/NFR · User Stories (Gherkin) · BPMN & UML · API Specs & Postman · Decision Tables · Data Mapping (STM) & ERD · RTM / RAID / Change Control · UAT · Jira · Confluence · Sentry · Balsamiq
+
+Education: B.E., Computer Engineering
+Availability: Immediate Joiner (On-site / Hybrid / Remote)
+Reach me: preetpatel12312@gmail.com
+```
+
+### LinkedIn "Featured" Section *(Pin Both!)*
+1. **Link:** `https://preetpatel12312.github.io/senior-ba-portfolio-fintech/`  
+   *Title:* `Senior BA Portfolio — 22 End-to-End Artifacts (Interactive Site)`
+2. **Link:** `https://github.com/preetpatel12312/senior-ba-portfolio-fintech`  
+   *Title:* `GitHub — InstantPay Shield (BRD, FRD, UML, API, RTM, UAT & PIR)`
+
+---
+
+## 4. Target Role Positioning Tip
+Your strongest job titles to target right now:
+* **Primary (Highest Callback Rate):** Senior Business Analyst *(HealthTech / US Healthcare / Insurance / Pharma IT)* · Business Analyst Lead · IT Project Manager / Delivery Lead
+* **Strong Pivot (Backed by Your Portfolio):** Senior Business Analyst *(FinTech / Lending / Payments / RegTech)* · Product Owner *(B2B SaaS / API Platforms)*

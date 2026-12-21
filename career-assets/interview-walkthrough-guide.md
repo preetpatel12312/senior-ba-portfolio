@@ -4,6 +4,21 @@
 
 ---
 
+## 0. Bridging Your Real Experience → This Portfolio (30-Second Opener)
+Use this whenever a recruiter asks *"Walk me through your background and this portfolio"*:
+> *"I have **4.5+ years as a Project Manager and Senior Business Analyst** delivering regulated platforms—most recently leading a **HIPAA-compliant US Healthcare platform** with **UnitedHealthcare (UHC) and Availity payer API integrations** (improving team velocity by **40%**), after owning **ERP/CRM/HRMS** suites at CHL Group and **Pharma SaaS** for **50+ clients across 10+ countries** at ecubix. Because HIPAA, payer APIs, and pharma compliance share the same DNA as banking—strict audit trails, third-party APIs, exception queues, and zero-defect onboarding—I built **InstantPay Shield** as an independent 22-artifact FinTech reference portfolio to showcase how I execute every BA deliverable end to end."*
+
+| Real Resume Strength | Maps Directly To (*InstantPay Shield* Artifact) |
+| :--- | :--- |
+| **UHC & Availity payer APIs + Postman/Sentry** | `API-01`–`API-05` contracts, `Idempotency-Key`, webhook HMAC & `504` reconciliation |
+| **Broker & org onboarding (IRVx)** | As-Is/To-Be BPMN swimlanes, UBO capture & borrower UX wireframes |
+| **HIPAA & Pharma regulatory compliance** | BSA/AML/FinCEN BRD, WORM 7-yr audit log, anti-tipping-off holds & `CR-004` |
+| **OCR implementation (ecubix)** | OAuth bank-link + OCR PDF quality fallback (`FR-05`, `UAT-004`) |
+| **+40% Agile velocity & dual Agile/Waterfall** | Hybrid governance (`BRD` + `Story Map` + Gherkin ACs + `RTM`) |
+| **150+ users trained across 50+ global clients** | `SOP`, role-based training matrix, phased rollout & stakeholder RACI |
+
+---
+
 ## 1. The 5-Minute Executive / Hiring Manager Walkthrough
 Open [index.html](../index.html) or [README.md](../README.md) and hit **4 beats only**:
 1. **The Business Problem (45 sec):** *"Northstar’s SME lending took 9.2 business days across 4 disconnected systems—41% abandonment, \$420 cost per funded loan, and 2 open Internal Audit MRAs on beneficial ownership."*
