@@ -222,6 +222,16 @@
       padding: 12px 8px;
       text-align: center;
     }
+    .mermaid-box svg {
+      height: auto;
+      max-width: 100%;
+    }
+    .mermaid-box .mermaid {
+      min-width: min-content;
+    }
+    @media (max-width: 960px) {
+      .mermaid-box svg { max-width: none; }
+    }
 
     /* Main */
     .main {
@@ -510,6 +520,16 @@
       overflow-x: auto;
       text-align: center;
     }
+    .mermaid-box svg {
+      height: auto;
+      max-width: 100%;
+    }
+    .mermaid-box .mermaid {
+      min-width: min-content;
+    }
+    @media (max-width: 960px) {
+      .mermaid-box svg { max-width: none; }
+    }
     .mermaid-fallback-note {
       font-size: 11px;
       color: var(--text-muted);
@@ -603,7 +623,7 @@
     <aside class="sidebar" id="sidebar">
       <div class="search-wrap">
         <span class="search-icon">⌕</span>
-        <input id="searchInput" class="search-input" type="text" placeholder="Search docs or IDs (e.g. CR-004, API-04)..." />
+        <input id="searchInput" class="search-input" type="text" placeholder="Search docs or IDs (e.g. CR-004)..." />
       </div>
       <nav id="navTree"></nav>
     </aside>
