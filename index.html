@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preet Patel — Senior Business Analyst Portfolio (FinTech)</title>
+  <meta name="description" content="End-to-end Senior Business Analyst portfolio by Preet Patel: InstantPay Shield SME Lending, Automated KYB/AML & Instant Disbursement case study spanning 22 integrated artifacts." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-elev: #111827;
+      --bg-card: #151f33;
+      --bg-hover: #1e293b;
+      --border: #243247;
+      --text: #e5edf8;
+      --text-muted: #94a3b8;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-2: #38bdf8;
+      --accent-2-soft: rgba(56, 189, 248, 0.12);
+      --warn: #f59e0b;
+      --code-bg: #0d1526;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --sidebar-w: 310px;
+      --topbar-h: 60px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-hover: #edf2f7;
+      --border: #d8e1ec;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.1);
+      --accent-2: #0284c7;
+      --accent-2-soft: rgba(2, 132, 199, 0.09);
+      --code-bg: #f1f5f9;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Topbar */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--topbar-h);
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      z-index: 50;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .brand-badge {
+      width: 32px; height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #10b981, #0284c7);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      display: block;
+      margin-top: -2px;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: var(--bg-hover); border-color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .menu-btn { display: none; }
+
+    /* Layout */
+    .layout {
+      display: flex;
+      padding-top: var(--topbar-h);
+      min-height: 100vh;
+    }
+    .sidebar {
+      position: fixed;
+      top: var(--topbar-h);
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-elev);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 16px 14px 40px;
+      z-index: 40;
+      transition: transform 0.2s ease;
+    }
+    .search-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .search-input {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 12px 9px 34px;
+      font-size: 13px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .search-icon {
+      position: absolute;
+      left: 11px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 13px;
+      pointer-events: none;
+    }
+    .nav-group { margin-bottom: 14px; }
+    .nav-group-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 4px 8px;
+      margin-bottom: 3px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 12.8px;
+      line-height: 1.35;
+      cursor: pointer;
+      transition: background 0.12s;
+      margin-bottom: 2px;
+      border: 1px solid transparent;
+    }
+    .nav-item:hover { background: var(--bg-hover); }
+    .nav-item.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      border-color: rgba(16, 185, 129, 0.28);
+    }
+    .nav-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--border);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+    .nav-item.active .nav-dot { background: var(--accent); }
+    .nav-hit {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-weight: 400;
+    }
+    .empty-search {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    /* Main */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      padding: 32px 42px 80px;
+      max-width: calc(100% - var(--sidebar-w));
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    /* Hero Dashboard */
+    .hero {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.10) 60%, rgba(15, 23, 42, 0.2));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 34px 36px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+    }
+    .hero p {
+      margin: 0 0 20px;
+      color: var(--text-muted);
+      font-size: 15.5px;
+      max-width: 780px;
+    }
+    .contact-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .pill:hover { border-color: var(--accent); text-decoration: none; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 6px 0 4px;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+    .kpi-note {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Section Cards */
+    .section-heading {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 28px 0 12px;
+      letter-spacing: -0.015em;
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      transition: border-color 0.15s, transform 0.15s;
+      cursor: pointer;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .card-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-2);
+      background: var(--accent-2-soft);
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .phase-links {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .phase-link {
+      font-size: 12.5px;
+      color: var(--accent-2);
+      padding: 3px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .phase-link:hover { color: var(--accent); text-decoration: none; }
+
+    /* Document Viewer */
+    .doc-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .doc-path {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .doc-article {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 38px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+    .doc-article h1 {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 16px;
+      line-height: 1.25;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .doc-article h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 28px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .doc-article h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 20px 0 8px;
+      color: var(--accent-2);
+    }
+    .doc-article p { margin: 0 0 12px; }
+    .doc-article ul, .doc-article ol { margin: 0 0 14px; padding-left: 22px; }
+    .doc-article li { margin-bottom: 5px; }
+    .doc-article blockquote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0 8px 8px 0;
+      color: var(--text);
+    }
+    .doc-article blockquote p:last-child { margin-bottom: 0; }
+    .doc-article hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .doc-article code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.6px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+    .doc-article pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      margin: 14px 0;
+    }
+    .doc-article pre code {
+      background: none;
+      border: 0;
+      padding: 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 18px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .doc-article table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .doc-article th {
+      background: var(--bg-hover);
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .doc-article td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .doc-article tr:last-child td { border-bottom: 0; }
+    .doc-article tr:hover td { background: rgba(148, 163, 184, 0.05); }
+    .mermaid-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 16px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+    .mermaid-fallback-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: left;
+      margin-bottom: 6px;
+    }
+
+    /* Footer nav */
+    .doc-nav-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .nav-pager {
+      flex: 1;
+      max-width: 48%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .nav-pager:hover { border-color: var(--accent); }
+    .nav-pager-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .nav-pager-title { font-size: 13.5px; font-weight: 600; margin-top: 2px; color: var(--text); }
+    .nav-pager.right { text-align: right; margin-left: auto; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px; right: 20px;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s;
+      pointer-events: none;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .card-grid-3 { grid-template-columns: 1fr; }
+      .main { padding: 24px 20px 60px; }
+      .doc-article { padding: 22px 20px; }
+    }
+    @media (max-width: 820px) {
+      .menu-btn { display: inline-flex; }
+      .sidebar { transform: translateX(-105%); }
+      .sidebar.open { transform: translateX(0); box-shadow: var(--shadow); }
+      .main { margin-left: 0; max-width: 100%; }
+      .card-grid-2 { grid-template-columns: 1fr; }
+      .brand-sub { display: none; }
+      .hero h1 { font-size: 25px; }
+    }
+    @media print {
+      .topbar, .sidebar, .doc-nav-footer, .doc-meta-bar .btn { display: none !important; }
+      .main { margin: 0; max-width: 100%; padding: 0; }
+      .doc-article { border: 0; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button class="btn menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+      <div class="brand" id="homeBrand">
+        <div class="brand-badge">PP</div>
+        <div>
+          <span>Preet Patel</span>
+          <span class="brand-sub">Senior Business Analyst · FinTech Portfolio</span>
+        </div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn" id="overviewBtn">⌂ Overview</button>
+      <button class="btn" id="themeBtn" title="Toggle theme">☀ Light</button>
+      <button class="btn" id="printBtn" title="Print / Save PDF">⎙ Print</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" class="search-input" type="text" placeholder="Search docs or IDs (e.g. CR-004, API-04)..." />
+      </div>
+      <nav id="navTree"></nav>
+    </aside>
+
+    <main class="main">
+      <div class="container" id="app"></div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Local offline-safe bundle of all portfolio Markdown documents -->
+  <script src="portfolio-data.js"></script>
+  <!-- Optional CDN Markdown + Mermaid renderers (graceful offline fallback built in) -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js" defer></script>
+
+  <script>
+    (function () {
+      const GROUP_LABELS = {
+        '00-overview': 'Portfolio Overview',
+        '01-strategy-and-initiation': '1 · Strategy & Initiation',
+        '02-requirements-and-product-definition': '2 · Requirements & Rules',
+        '03-process-modeling-and-ux': '3 · Process, UML & UX',
+        '04-data-integration-and-technical-specs': '4 · Data, API & KPIs',
+        '05-governance-and-traceability': '5 · Governance & RTM',
+        '06-testing-rollout-and-value-realization': '6 · UAT, Rollout & PIR',
+        'career-assets': 'Career & Interview Kit'
+      };
+
+      const GROUP_DESC = {
+        '01-strategy-and-initiation': 'Business Case, Charter, Gap Analysis, Stakeholder Power/Interest & RACI.',
+        '02-requirements-and-product-definition': 'BRD, FRD/NFRs, INVEST User Stories (Gherkin), Business Rules & Decision Tables.',
+        '03-process-modeling-and-ux': 'As-Is/To-Be BPMN swimlanes, UML Sequence/State Machine, Journey Map & Wireframes.',
+        '04-data-integration-and-technical-specs': 'Source-to-Target Mapping, Logical ERD, REST API Contracts & KPI Formulas.',
+        '05-governance-and-traceability': 'End-to-End RTM, RAID Log, Worked CR-004 Impact Analysis & Decision Log.',
+        '06-testing-rollout-and-value-realization': 'UAT Plan & 16 Scenarios, SOPs/Rollout/Training & 90-Day PIR.'
+      };
+
+      const docs = (window.PORTFOLIO_DOCS || []).slice();
+      const docMap = new Map(docs.map(d => [d.path, d]));
+      let currentPath = null;
+
+      const appEl = document.getElementById('app');
+      const navEl = document.getElementById('navTree');
+      const sidebarEl = document.getElementById('sidebar');
+      const searchInput = document.getElementById('searchInput');
+      const themeBtn = document.getElementById('themeBtn');
+      const toastEl = document.getElementById('toast');
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        setTimeout(() => toastEl.classList.remove('show'), 2000);
+      }
+
+      function escapeHtml(s) {
+        return String(s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function resolveRelative(basePath, rel) {
+        if (/^(https?:|mailto:|#)/i.test(rel)) return rel;
+        const clean = rel.split('#')[0];
+        const parts = basePath.split('/');
+        parts.pop();
+        for (const seg of clean.split('/')) {
+          if (!seg || seg === '.') continue;
+          if (seg === '..') parts.pop();
+          else parts.push(seg);
+        }
+        return parts.join('/');
+      }
+
+      // Lightweight fallback markdown renderer when CDN is unavailable
+      function fallbackMarkdown(md) {
+        const blocks = [];
+        md = md.replace(/```(\w*)\n([\s\S]*?)```/g, (_, lang, code) => {
+          const id = blocks.length;
+          blocks.push(`<pre><code class="language-${escapeHtml(lang)}">${escapeHtml(code)}</code></pre>`);
+          return `\n@@BLOCK_${id}@@\n`;
+        });
+        const inline = s => escapeHtml(s)
+          .replace(/\\\$/g, '$')
+          .replace(/`([^`]+)`/g, '<code>$1</code>')
+          .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+          .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+          .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+
+        const lines = md.split(/\r?\n/);
+        let html = '';
+        let inUl = false, inTable = false;
+        const closeAll = () => {
+          if (inUl) { html += '</ul>'; inUl = false; }
+          if (inTable) { html += '</tbody></table></div>'; inTable = false; }
+        };
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          const bMatch = line.trim().match(/^@@BLOCK_(\d+)@@$/);
+          if (bMatch) { closeAll(); html += blocks[+bMatch[1]]; continue; }
+          if (/^---+$/.test(line.trim())) { closeAll(); html += '<hr />'; continue; }
+          const hMatch = line.match(/^(#{1,4})\s+(.*)$/);
+          if (hMatch) { closeAll(); const lvl = hMatch[1].length; html += `<h${lvl}>${inline(hMatch[2])}</h${lvl}>`; continue; }
+          if (line.trim().startsWith('>')) { closeAll(); html += `<blockquote><p>${inline(line.replace(/^>\s?/, ''))}</p></blockquote>`; continue; }
+          if (/^\s*\|.+\|\s*$/.test(line)) {
+            if (/^\s*\|[\s:\-|]+\|\s*$/.test(line)) continue;
+            const cells = line.trim().slice(1, -1).split('|').map(c => c.trim());
+            if (!inTable) {
+              closeAll();
+              html += '<div class="table-wrap"><table><thead><tr>' + cells.map(c => `<th>${inline(c)}</th>`).join('') + '</tr></thead><tbody>';
+              inTable = true;
+            } else {
+              html += '<tr>' + cells.map(c => `<td>${inline(c)}</td>`).join('') + '</tr>';
+            }
+            continue;
+          }
+          if (/^\s*[-*]\s+/.test(line)) {
+            if (inTable) { html += '</tbody></table></div>'; inTable = false; }
+            if (!inUl) { html += '<ul>'; inUl = true; }
+            html += `<li>${inline(line.replace(/^\s*[-*]\s+/, ''))}</li>`;
+            continue;
+          }
+          if (!line.trim()) { closeAll(); continue; }
+          closeAll();
+          html += `<p>${inline(line)}</p>`;
+        }
+        closeAll();
+        return html;
+      }
+
+      function renderMarkdown(md, basePath) {
+        let html = '';
+        if (window.marked && typeof window.marked.parse === 'function') {
+          window.marked.setOptions({ gfm: true, breaks: false });
+          html = window.marked.parse(md);
+        } else {
+          html = fallbackMarkdown(md);
+        }
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = html;
+
+        // Wrap tables for horizontal scrolling
+        wrapper.querySelectorAll('table').forEach(t => {
+          if (t.parentElement && t.parentElement.classList.contains('table-wrap')) return;
+          const wrap = document.createElement('div');
+          wrap.className = 'table-wrap';
+          t.parentNode.insertBefore(wrap, t);
+          wrap.appendChild(t);
+        });
+
+        // Transform mermaid fenced blocks into renderable containers
+        wrapper.querySelectorAll('pre > code.language-mermaid').forEach((codeEl, idx) => {
+          const pre = codeEl.parentElement;
+          const src = codeEl.textContent;
+          const box = document.createElement('div');
+          box.className = 'mermaid-box';
+          const mDiv = document.createElement('div');
+          mDiv.className = 'mermaid';
+          mDiv.id = `mmd-${Date.now()}-${idx}`;
+          mDiv.textContent = src;
+          box.appendChild(mDiv);
+          pre.parentNode.replaceChild(box, pre);
+        });
+
+        // Intercept relative .md links so they open inside the SPA
+        wrapper.querySelectorAll('a[href]').forEach(a => {
+          const href = a.getAttribute('href');
+          if (/^(https?:|mailto:|#)/i.test(href)) {
+            if (/^https?:/i.test(href)) {
+              a.setAttribute('target', '_blank');
+              a.setAttribute('rel', 'noopener');
+            }
+            return;
+          }
+          const resolved = resolveRelative(basePath, href);
+          if (docMap.has(resolved)) {
+            a.setAttribute('href', '#doc=' + encodeURIComponent(resolved));
+            a.addEventListener('click', e => {
+              e.preventDefault();
+              openDoc(resolved);
+            });
+          } else if (resolved === 'index.html') {
+            a.setAttribute('href', '#overview');
+            a.addEventListener('click', e => {
+              e.preventDefault();
+              renderOverview();
+            });
+          }
+        });
+
+        return wrapper;
+      }
+
+      async function renderMermaidBlocks() {
+        const blocks = appEl.querySelectorAll('.mermaid');
+        if (!blocks.length) return;
+        if (window.mermaid) {
+          const theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark';
+          try {
+            window.mermaid.initialize({ startOnLoad: false, theme, securityLevel: 'loose' });
+            await window.mermaid.run({ nodes: Array.from(blocks) });
+          } catch (e) {
+            blocks.forEach(b => {
+              const note = document.createElement('div');
+              note.className = 'mermaid-fallback-note';
+              note.textContent = 'Diagram preview (source):';
+              const pre = document.createElement('pre');
+              pre.textContent = b.textContent;
+              b.innerHTML = '';
+              b.appendChild(note);
+              b.appendChild(pre);
+            });
+          }
+        } else {
+          blocks.forEach(b => {
+            const note = document.createElement('div');
+            note.className = 'mermaid-fallback-note';
+            note.textContent = 'Mermaid diagram source (connect to internet to render visually, or view on GitHub):';
+            const pre = document.createElement('pre');
+            pre.textContent = b.textContent;
+            b.innerHTML = '';
+            b.appendChild(note);
+            b.appendChild(pre);
+          });
+        }
+      }
+
+      function buildNav(filterText = '') {
+        const q = filterText.trim().toLowerCase();
+        const groups = {};
+        for (const doc of docs) {
+          let hit = '';
+          if (q) {
+            const inTitle = doc.title.toLowerCase().includes(q);
+            const inPath = doc.path.toLowerCase().includes(q);
+            const idx = doc.content.toLowerCase().indexOf(q);
+            if (!inTitle && !inPath && idx === -1) continue;
+            if (!inTitle && !inPath && idx >= 0) {
+              const start = Math.max(0, idx - 18);
+              hit = '…' + doc.content.slice(start, idx + q.length + 28).replace(/\s+/g, ' ').trim() + '…';
+            }
+          }
+          if (!groups[doc.group]) groups[doc.group] = [];
+          groups[doc.group].push({ doc, hit });
+        }
+
+        const order = Object.keys(GROUP_LABELS);
+        navEl.innerHTML = '';
+        let total = 0;
+
+        for (const gKey of order) {
+          const items = groups[gKey];
+          if (!items || !items.length) continue;
+          total += items.length;
+          const gDiv = document.createElement('div');
+          gDiv.className = 'nav-group';
+          gDiv.innerHTML = `<div class="nav-group-title">${GROUP_LABELS[gKey] || gKey}</div>`;
+          for (const { doc, hit } of items) {
+            const item = document.createElement('div');
+            item.className = 'nav-item' + (currentPath === doc.path ? ' active' : '');
+            const cleanTitle = doc.title.replace(/\s*—\s*InstantPay Shield.*$/i, '').replace(/\s*\(InstantPay Shield.*\)$/i, '');
+            item.innerHTML = `<span class="nav-dot"></span><span>${escapeHtml(cleanTitle)}${hit ? `<span class="nav-hit">${escapeHtml(hit)}</span>` : ''}</span>`;
+            item.addEventListener('click', () => {
+              openDoc(doc.path);
+              sidebarEl.classList.remove('open');
+            });
+            gDiv.appendChild(item);
+          }
+          navEl.appendChild(gDiv);
+        }
+        if (total === 0) {
+          navEl.innerHTML = `<div class="empty-search">No matching documents for "${escapeHtml(filterText)}".</div>`;
+        }
+      }
+
+      function renderOverview() {
+        currentPath = null;
+        history.replaceState(null, '', '#overview');
+        buildNav(searchInput.value);
+
+        const phaseKeys = Object.keys(GROUP_DESC);
+        const phaseCards = phaseKeys.map(pk => {
+          const pDocs = docs.filter(d => d.group === pk);
+          const linksHtml = pDocs.map(d =>
+            `<a class="phase-link" href="#doc=${encodeURIComponent(d.path)}" data-open="${escapeHtml(d.path)}">→ ${escapeHtml(d.title.replace(/\s*—\s*InstantPay Shield.*$/i, ''))}</a>`
+          ).join('');
+          return `
+            <div class="card" data-open="${escapeHtml(pDocs[0]?.path || '')}">
+              <span class="card-tag">${pDocs.length} Artifacts</span>
+              <h3>${GROUP_LABELS[pk]}</h3>
+              <p>${GROUP_DESC[pk]}</p>
+              <div class="phase-links">${linksHtml}</div>
+            </div>`;
+        }).join('');
+
+        appEl.innerHTML = `
+          <section class="hero">
+            <div class="hero-eyebrow">● Flagship FinTech Case Study · 22 Integrated Artifacts</div>
+            <h1>Preet Patel<br/><span style="color:var(--accent);">Senior Business Analyst</span></h1>
+            <p>
+              <strong>InstantPay Shield</strong> — an end-to-end digital SME lending, automated KYB/AML, and real-time disbursement modernization case study (Hybrid Agile + Regulated Governance), traceable from <code>OBJ</code> → <code>BR</code> → <code>FR/US</code> → <code>Rule/API</code> → <code>UAT</code> → <code>90-Day PIR</code>.
+            </p>
+            <div class="contact-pills">
+              <a class="pill" href="mailto:preetpatel12312@gmail.com">✉ preetpatel12312@gmail.com</a>
+              <a class="pill" href="https://www.linkedin.com/in/preet-patel-018077248" target="_blank" rel="noopener">in LinkedIn</a>
+              <a class="pill" href="https://github.com/preetpatel12312" target="_blank" rel="noopener">⌘ GitHub</a>
+              <button class="pill" style="cursor:pointer;" data-open="career-assets/resume-bullets-and-linkedin.md">📄 Resume & LinkedIn Copy</button>
+              <button class="pill" style="cursor:pointer;" data-open="career-assets/interview-walkthrough-guide.md">🎤 Interview Walkthrough</button>
+            </div>
+          </section>
+
+          <section class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">STP Time-to-Fund</div>
+              <div class="kpi-value">3.4 hrs</div>
+              <div class="kpi-note">Down from 9.2 bus. days (62% STP)</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Base Case 3-Yr NPV</div>
+              <div class="kpi-value">$4.06M</div>
+              <div class="kpi-note">@ 10% WACC ($6.42M upside)</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">App Abandonment</div>
+              <div class="kpi-value">19%</div>
+              <div class="kpi-note">Reduced from 41% baseline</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">KYB / UBO Defect</div>
+              <div class="kpi-value">0.6%</div>
+              <div class="kpi-note">Down from 18% · 0 open MRAs</div>
+            </div>
+          </section>
+
+          <h2 class="section-heading">Quick Interview Routes</h2>
+          <div class="card-grid-3">
+            <div class="card" data-open="01-strategy-and-initiation/01-business-case.md">
+              <span class="card-tag">5-Min Executive Screen</span>
+              <h3>ROI, Trade-Offs & Outcomes</h3>
+              <p>Start with the Business Case ($2.65M CapEx, sensitivity stress tests) and close with the 90-day PIR showing honest variances.</p>
+            </div>
+            <div class="card" data-open="02-requirements-and-product-definition/04-business-rules-and-decision-tables.md">
+              <span class="card-tag">15-Min Technical BA Round</span>
+              <h3>Rules, UML, APIs & Data</h3>
+              <p>Dive into DT-01/DT-02, DSCR truncation (DEC-004), FedNow 504 safety (DEC-005), STM lineage & OpenAPI contracts.</p>
+            </div>
+            <div class="card" data-open="05-governance-and-traceability/03-change-request-and-impact-assessment.md">
+              <span class="card-tag">Behavioral & Governance</span>
+              <h3>Change Control & Decisions</h3>
+              <p>Walk through CR-004 (FinCEN BOI flag absorbed with 0-day slip), RAID risks, and the Decision Log.</p>
+            </div>
+          </div>
+
+          <h2 class="section-heading">Explore All 6 Delivery Phases</h2>
+          <div class="card-grid-2">${phaseCards}</div>
+          <p style="font-size:12px;color:var(--text-muted);margin-top:24px;text-align:center;">
+            Disclaimer: <em>Northstar Commercial Bank</em> and <em>InstantPay Shield</em> represent a fictional, sanitized portfolio case study created by Preet Patel for demonstration purposes.
+          </p>
+        `;
+
+        appEl.querySelectorAll('[data-open]').forEach(el => {
+          el.addEventListener('click', e => {
+            e.preventDefault();
+            e.stopPropagation();
+            const target = el.getAttribute('data-open');
+            if (target) openDoc(target);
+          });
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function openDoc(path) {
+        const doc = docMap.get(path);
+        if (!doc) { renderOverview(); return; }
+        currentPath = path;
+        history.replaceState(null, '', '#doc=' + encodeURIComponent(path));
+        buildNav(searchInput.value);
+
+        const idx = docs.findIndex(d => d.path === path);
+        const prev = idx > 0 ? docs[idx - 1] : null;
+        const next = idx < docs.length - 1 ? docs[idx + 1] : null;
+
+        appEl.innerHTML = '';
+        const meta = document.createElement('div');
+        meta.className = 'doc-meta-bar';
+        meta.innerHTML = `
+          <span class="doc-path">${escapeHtml(doc.path)}</span>
+          <div style="display:flex;gap:8px;">
+            <button class="btn" id="copyLinkBtn">⧉ Copy Link</button>
+            <button class="btn" id="backOverviewBtn">← Overview</button>
+          </div>
+        `;
+        appEl.appendChild(meta);
+
+        const article = document.createElement('article');
+        article.className = 'doc-article';
+        article.appendChild(renderMarkdown(doc.content, doc.path));
+        appEl.appendChild(article);
+
+        const footer = document.createElement('div');
+        footer.className = 'doc-nav-footer';
+        footer.innerHTML = `
+          ${prev ? `<div class="nav-pager" id="prevBtn"><div class="nav-pager-label">← Previous</div><div class="nav-pager-title">${escapeHtml(prev.title)}</div></div>` : '<div></div>'}
+          ${next ? `<div class="nav-pager right" id="nextBtn"><div class="nav-pager-label">Next →</div><div class="nav-pager-title">${escapeHtml(next.title)}</div></div>` : '<div></div>'}
+        `;
+        appEl.appendChild(footer);
+
+        document.getElementById('copyLinkBtn').addEventListener('click', () => {
+          navigator.clipboard?.writeText(location.href).then(() => showToast('Direct link copied!'));
+        });
+        document.getElementById('backOverviewBtn').addEventListener('click', renderOverview);
+        if (prev) document.getElementById('prevBtn').addEventListener('click', () => openDoc(prev.path));
+        if (next) document.getElementById('nextBtn').addEventListener('click', () => openDoc(next.path));
+
+        window.scrollTo({ top: 0 });
+        renderMermaidBlocks();
+      }
+
+      // Theme toggle
+      function setTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        themeBtn.textContent = theme === 'light' ? '☾ Dark' : '☀ Light';
+        localStorage.setItem('pp-portfolio-theme', theme);
+        if (currentPath) openDoc(currentPath); // re-render Mermaid in matching theme
+      }
+      const savedTheme = localStorage.getItem('pp-portfolio-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        themeBtn.textContent = savedTheme === 'light' ? '☾ Dark' : '☀ Light';
+      }
+      themeBtn.addEventListener('click', () => {
+        setTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+      });
+
+      document.getElementById('homeBrand').addEventListener('click', renderOverview);
+      document.getElementById('overviewBtn').addEventListener('click', renderOverview);
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+      document.getElementById('menuBtn').addEventListener('click', () => sidebarEl.classList.toggle('open'));
+      searchInput.addEventListener('input', e => buildNav(e.target.value));
+
+      // Initial route
+      const hash = location.hash;
+      if (hash.startsWith('#doc=')) {
+        const target = decodeURIComponent(hash.slice(5));
+        if (docMap.has(target)) { openDoc(target); return; }
+      }
+      renderOverview();
+    })();
+  </script>
+</body>
+</html>
