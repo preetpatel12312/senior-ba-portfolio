@@ -734,7 +734,7 @@
       // Lightweight fallback markdown renderer when CDN is unavailable
       function fallbackMarkdown(md) {
         const blocks = [];
-        md = md.replace(/```(\w*)\n([\s\S]*?)```/g, (_, lang, code) => {
+        md = md.replace(/```(\w*)\r?\n([\s\S]*?)```/g, (_, lang, code) => {
           const id = blocks.length;
           blocks.push(`<pre><code class="language-${escapeHtml(lang)}">${escapeHtml(code)}</code></pre>`);
           return `\n@@BLOCK_${id}@@\n`;
@@ -1180,13 +1180,20 @@
       document.getElementById('menuBtn').addEventListener('click', () => sidebarEl.classList.toggle('open'));
       searchInput.addEventListener('input', e => buildNav(e.target.value));
 
-      // Initial route
-      const hash = location.hash;
-      if (hash.startsWith('#doc=')) {
-        const target = decodeURIComponent(hash.slice(5));
-        if (docMap.has(target)) { openDoc(target); return; }
+      // Initial route (wait for deferred marked.js and mermaid.js)
+      function initRoute() {
+        const hash = location.hash;
+        if (hash.startsWith('#doc=')) {
+          const target = decodeURIComponent(hash.slice(5));
+          if (docMap.has(target)) { openDoc(target); return; }
+        }
+        renderOverview();
       }
-      renderOverview();
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initRoute);
+      } else {
+        initRoute();
+      }
     })();
   </script>
 </body>

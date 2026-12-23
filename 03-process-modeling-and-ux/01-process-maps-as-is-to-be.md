@@ -100,7 +100,7 @@ flowchart TB
     E2 -->|"Declined"| O4
 
     B3 --> O5 --> O6
-    O6 -->|"≤ $100K & Eligible"| O7 --> O9 --> B4
+    O6 -->|"≤ $100K and Eligible"| O7 --> O9 --> B4
     O6 -->|"> $100K or Non-RTP"| O8 --> O9 --> B4
 ```
 
