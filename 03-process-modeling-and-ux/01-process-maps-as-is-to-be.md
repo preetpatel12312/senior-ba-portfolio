@@ -13,9 +13,9 @@ Bottlenecks and defect points are highlighted with `⚠️` directly correspondi
 ```mermaid
 flowchart TB
     subgraph SME["SME Borrower"]
-        A1(["Downloads PDF &<br/>Emails RM"])
-        A2["Scans & Emails 12 mo<br/>Bank PDFs + Tax Docs"]
-        A3["Signs Printed Note<br/>& Scans Back"]
+        A1(["Downloads PDF &amp;<br/>Emails RM"])
+        A2["Scans &amp; Emails 12 mo<br/>Bank PDFs + Tax Docs"]
+        A3["Signs Printed Note<br/>&amp; Scans Back"]
     end
 
     subgraph RM["Relationship Manager"]
@@ -24,7 +24,7 @@ flowchart TB
     end
 
     subgraph COMP["KYB / AML Analyst"]
-        C1["⚠️ Manual SoS Lookup &<br/>Free-Text UBO Notes<br/>(18% audit defect)"]
+        C1["⚠️ Manual SoS Lookup &amp;<br/>Free-Text UBO Notes<br/>(18% audit defect)"]
         C2["⚠️ Next-Day 6 PM Batch<br/>OFAC Screening"]
     end
 
@@ -33,16 +33,16 @@ flowchart TB
         U2["Drafts Decline Email<br/>(Risk of Late Reg B)"]
     end
 
-    subgraph TRES["Treasury & Ops"]
+    subgraph TRES["Treasury &amp; Ops"]
         T1["⚠️ Daily 3 PM Batch ACH<br/>(T+1 / T+2 Settlement)"]
-        T2["Manual Core Booking<br/>& Spreadsheet Recon"]
+        T2["Manual Core Booking<br/>&amp; Spreadsheet Recon"]
     end
 
     A1 --> R1 --> R2 --> A2 --> C1 --> C2
-    C2 -->|Clear| U1
-    C2 -->|Hit via Email| R2
-    U1 -->|Approved| A3 --> T1 --> T2
-    U1 -->|Declined| U2
+    C2 -->|"Clear"| U1
+    C2 -->|"Hit via Email"| R2
+    U1 -->|"Approved"| A3 --> T1 --> T2
+    U1 -->|"Declined"| U2
 ```
 
 ### As-Is Cycle-Time Breakdown
@@ -64,7 +64,7 @@ flowchart TB
     subgraph SME["SME Borrower (Portal)"]
         B1(["Completes Guided Wizard<br/>+ Structured UBOs"])
         B2["OAuth Bank Link<br/>(or OCR PDF Fallback)"]
-        B3["Reviews Offer &<br/>Embedded e-Sign"]
+        B3["Reviews Offer &amp;<br/>Embedded e-Sign"]
         B4(["Funds Received"])
     end
 
@@ -72,7 +72,7 @@ flowchart TB
         O1["Schema Check + Dedup<br/>+ Save Audit Snapshot"]
         O2["Async KYB + Real-Time<br/>OFAC / PEP (DT-01)"]
         O3["Rules Engine Credit<br/>Eval (DT-02, v2026.03)"]
-        O4["Auto Reg B PDF<br/>(< 24h Delivery)"]
+        O4["Auto Reg B PDF<br/>(Under 24h Delivery)"]
         O5["Pre-Flight: Fresh OFAC<br/>+ Ownership + Velocity"]
         O6{"Rail Router<br/>(BRL-11)"}
         O7["FedNow / RTP<br/>Idempotent API"]
@@ -87,21 +87,21 @@ flowchart TB
     end
 
     B1 --> B2 --> O1 --> O2
-    O2 -->|KYB_PASS| O3
-    O2 -->|HOLD Score 0.80–0.94 / PEP / Nested| E1
-    O2 -->|HARD STOP >= 0.95| E3
-    E1 -->|FALSE_POSITIVE w/ Evidence| O3
-    E1 -->|CONFIRMED_HIT| E3
+    O2 -->|"KYB_PASS"| O3
+    O2 -->|"HOLD Score 0.80–0.94 / PEP / Nested"| E1
+    O2 -->|"HARD STOP ≥ 0.95"| E3
+    E1 -->|"FALSE_POSITIVE w/ Evidence"| O3
+    E1 -->|"CONFIRMED_HIT"| E3
 
-    O3 -->|AUTO_APPROVED ≤$250K| B3
-    O3 -->|REFER / >$250K| E2
-    O3 -->|DECLINED| O4
-    E2 -->|Approved (Maker≠Checker)| B3
-    E2 -->|Declined| O4
+    O3 -->|"AUTO_APPROVED ≤ $250K"| B3
+    O3 -->|"REFER / > $250K"| E2
+    O3 -->|"DECLINED"| O4
+    E2 -->|"Approved (Maker ≠ Checker)"| B3
+    E2 -->|"Declined"| O4
 
     B3 --> O5 --> O6
-    O6 -->|≤$100K & Eligible| O7 --> O9 --> B4
-    O6 -->|>$100K or Non-RTP| O8 --> O9 --> B4
+    O6 -->|"≤ $100K & Eligible"| O7 --> O9 --> B4
+    O6 -->|"> $100K or Non-RTP"| O8 --> O9 --> B4
 ```
 
 ### To-Be Process Gains (STP Path vs. Exception Path)
@@ -111,7 +111,7 @@ flowchart TB
 | **Standard UW Refer** | ~23% | 1.5 business days | 22 min |
 | **Compliance / EDD Hold** | ~10% | 1.0–2.0 business days | 30 min |
 | **Dual-Control (> \$250K)** | ~5%–12% | 2.0 business days | 40 min |
-| **Instant Auto-Decline** | *(excluded from funded)* | < 2 minutes (+ Reg B < 24h) | 0 min |
+| **Instant Auto-Decline** | *(excluded from funded)* | Under 2 minutes (+ Reg B under 24h) | 0 min |
 
 ---
 

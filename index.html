@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Preet Patel — Senior Business Analyst Portfolio</title>
-  <meta name="description" content="End-to-end Senior Business Analyst portfolio by Preet Patel featuring two regulated-domain case studies: CareBridge Verify (US Healthcare/HIPAA, UHC & Availity) and InstantPay Shield (FinTech SME Lending & KYB/AML)." />
+  <meta name="description" content="End-to-end Senior Business Analyst & Project Manager portfolio by Preet Patel featuring six case studies (47 artifacts) across US Healthcare (HIPAA, UHC & Availity), FinTech, Global Pharma SaaS/OCR, AI Governance, Enterprise ERP/HRMS, and SQL Product Analytics." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -573,6 +573,7 @@
       .card-grid-3 { grid-template-columns: 1fr; }
       .main { padding: 24px 20px 60px; }
       .doc-article { padding: 22px 20px; }
+      .doc-article th { white-space: normal; }
     }
     @media (max-width: 820px) {
       .menu-btn { display: inline-flex; }
@@ -657,6 +658,40 @@
         '05-governance-and-traceability': 'End-to-End RTM, RAID Log, Worked CR-004 Impact Analysis & Decision Log.',
         '06-testing-rollout-and-value-realization': 'UAT Plan & 16 Scenarios, SOPs/Rollout/Training & 90-Day PIR.'
       };
+
+      const params = new URLSearchParams(location.search);
+      if (params.get('mode') === 'upwork' || params.get('upwork') === '1') {
+        sessionStorage.setItem('pp-portfolio-mode', 'upwork');
+      } else if (params.get('mode') === 'default') {
+        sessionStorage.removeItem('pp-portfolio-mode');
+      }
+      const UPWORK_MODE = sessionStorage.getItem('pp-portfolio-mode') === 'upwork';
+
+      function slugify(text) {
+        return String(text)
+          .toLowerCase()
+          .replace(/[^\w\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-');
+      }
+
+      function stripContactLinksForUpwork(wrapper) {
+        if (!UPWORK_MODE) return;
+        wrapper.querySelectorAll('a[href]').forEach(a => {
+          const href = a.getAttribute('href') || '';
+          if (/^mailto:|linkedin\.com|github\.com/i.test(href)) {
+            a.remove();
+          }
+        });
+        wrapper.querySelectorAll('p, blockquote p').forEach(p => {
+          const raw = (p.textContent || '').trim();
+          if (/Availability:\s*Immediate Joiner/i.test(raw) || /^Contact:\s*/i.test(raw)) {
+            p.remove();
+          } else {
+            p.innerHTML = p.innerHTML.replace(/(\s*·\s*){2,}/g, ' · ').replace(/^\s*·\s*|\s*·\s*$/g, '');
+          }
+        });
+      }
 
       const docs = (window.PORTFOLIO_DOCS || []).slice();
       const docMap = new Map(docs.map(d => [d.path, d]));
@@ -781,15 +816,33 @@
           const mDiv = document.createElement('div');
           mDiv.className = 'mermaid';
           mDiv.id = `mmd-${Date.now()}-${idx}`;
+          mDiv.dataset.mermaidSrc = src;
           mDiv.textContent = src;
           box.appendChild(mDiv);
           pre.parentNode.replaceChild(box, pre);
         });
 
-        // Intercept relative .md links so they open inside the SPA
+        // Add slug IDs on headings for smooth in-document anchor navigation
+        wrapper.querySelectorAll('h1, h2, h3, h4').forEach(h => {
+          if (!h.id) h.id = slugify(h.textContent);
+        });
+
+        // Intercept relative .md links and in-doc #anchor links inside the SPA
         wrapper.querySelectorAll('a[href]').forEach(a => {
           const href = a.getAttribute('href');
-          if (/^(https?:|mailto:|#)/i.test(href)) {
+          if (/^#/.test(href)) {
+            const targetId = href.slice(1);
+            a.addEventListener('click', e => {
+              const target = wrapper.querySelector('#' + CSS.escape(targetId)) || document.getElementById(targetId);
+              if (target) {
+                e.preventDefault();
+                const top = target.getBoundingClientRect().top + window.scrollY - 78;
+                window.scrollTo({ top, behavior: 'smooth' });
+              }
+            });
+            return;
+          }
+          if (/^(https?:|mailto:)/i.test(href)) {
             if (/^https?:/i.test(href)) {
               a.setAttribute('target', '_blank');
               a.setAttribute('rel', 'noopener');
@@ -812,6 +865,8 @@
           }
         });
 
+        stripContactLinksForUpwork(wrapper);
+
         return wrapper;
       }
 
@@ -820,28 +875,36 @@
         if (!blocks.length) return;
         if (window.mermaid) {
           const theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark';
-          try {
-            window.mermaid.initialize({ startOnLoad: false, theme, securityLevel: 'loose' });
-            await window.mermaid.run({ nodes: Array.from(blocks) });
-          } catch (e) {
-            blocks.forEach(b => {
+          window.mermaid.initialize({ startOnLoad: false, theme, securityLevel: 'loose' });
+          for (let i = 0; i < blocks.length; i++) {
+            const b = blocks[i];
+            const rawSrc = b.dataset.mermaidSrc || b.textContent;
+            const renderId = `mmd-svg-${Date.now()}-${i}`;
+            try {
+              const out = await window.mermaid.render(renderId, rawSrc);
+              b.innerHTML = out.svg;
+              if (typeof out.bindFunctions === 'function') out.bindFunctions(b);
+            } catch (e) {
+              const stray = document.getElementById('d' + renderId);
+              if (stray) stray.remove();
               const note = document.createElement('div');
               note.className = 'mermaid-fallback-note';
               note.textContent = 'Diagram preview (source):';
               const pre = document.createElement('pre');
-              pre.textContent = b.textContent;
+              pre.textContent = rawSrc;
               b.innerHTML = '';
               b.appendChild(note);
               b.appendChild(pre);
-            });
+            }
           }
         } else {
           blocks.forEach(b => {
+            const rawSrc = b.dataset.mermaidSrc || b.textContent;
             const note = document.createElement('div');
             note.className = 'mermaid-fallback-note';
             note.textContent = 'Mermaid diagram source (connect to internet to render visually, or view on GitHub):';
             const pre = document.createElement('pre');
-            pre.textContent = b.textContent;
+            pre.textContent = rawSrc;
             b.innerHTML = '';
             b.appendChild(note);
             b.appendChild(pre);
@@ -925,35 +988,57 @@
               <strong>4.5+ years</strong> delivering regulated platforms (HIPAA telemedicine, UHC & Availity payer APIs, Pharma SaaS for 50+ global clients, ERP/CRM/HRMS). Explore <strong>six end-to-end Senior BA case studies</strong> spanning FinTech, US Healthcare/HIPAA, Global Pharma SaaS/OCR, AI Governance, Enterprise ERP/HRMS, and SQL Product Analytics.
             </p>
             <div class="contact-pills">
-              <a class="pill" href="mailto:preetpatel12312@gmail.com">✉ preetpatel12312@gmail.com</a>
-              <a class="pill" href="https://www.linkedin.com/in/preet-patel-018077248" target="_blank" rel="noopener">in LinkedIn</a>
-              <a class="pill" href="https://github.com/preetpatel12312" target="_blank" rel="noopener">⌘ GitHub</a>
+              ${UPWORK_MODE
+                ? `<span class="pill" style="border-color:var(--accent);color:var(--accent);">● Upwork-Safe View · Direct contact links hidden</span>`
+                : `<a class="pill" href="mailto:preetpatel12312@gmail.com">✉ preetpatel12312@gmail.com</a>
+                   <a class="pill" href="https://www.linkedin.com/in/preet-patel-018077248" target="_blank" rel="noopener">in LinkedIn</a>
+                   <a class="pill" href="https://github.com/preetpatel12312" target="_blank" rel="noopener">⌘ GitHub</a>`
+              }
               <button class="pill" style="cursor:pointer;" data-open="about/resume.md">📄 About &amp; Resume</button>
             </div>
           </section>
 
           <section class="kpi-grid">
             <div class="kpi-card">
-              <div class="kpi-label">STP Time-to-Fund</div>
-              <div class="kpi-value">3.4 hrs</div>
-              <div class="kpi-note">Down from 9.2 bus. days (62% STP)</div>
+              <div class="kpi-label">Verified Experience</div>
+              <div class="kpi-value">4.5+ Yrs</div>
+              <div class="kpi-note">Healthcare, Pharma SaaS &amp; ERP</div>
             </div>
             <div class="kpi-card">
-              <div class="kpi-label">Base Case 3-Yr NPV</div>
-              <div class="kpi-value">$4.06M</div>
-              <div class="kpi-note">@ 10% WACC ($6.42M upside)</div>
+              <div class="kpi-label">Delivery Velocity Lift</div>
+              <div class="kpi-value">+40%</div>
+              <div class="kpi-note">IRVx HIPAA platform · Agile</div>
             </div>
             <div class="kpi-card">
-              <div class="kpi-label">App Abandonment</div>
-              <div class="kpi-value">19%</div>
-              <div class="kpi-note">Reduced from 41% baseline</div>
+              <div class="kpi-label">Clients Managed</div>
+              <div class="kpi-value">50+</div>
+              <div class="kpi-note">Across 10+ countries (ecubix)</div>
             </div>
             <div class="kpi-card">
-              <div class="kpi-label">KYB / UBO Defect</div>
-              <div class="kpi-value">0.6%</div>
-              <div class="kpi-note">Down from 18% · 0 open MRAs</div>
+              <div class="kpi-label">Users Trained</div>
+              <div class="kpi-value">150+</div>
+              <div class="kpi-note">Demos, onboarding &amp; adoption</div>
             </div>
           </section>
+
+          <h2 class="section-heading">How I Help Clients — Core Services</h2>
+          <div class="card-grid-3" style="margin-bottom:24px;">
+            <div class="card" data-open="02-requirements-and-product-definition/01-brd.md">
+              <span class="card-tag">Discovery &amp; Specs</span>
+              <h3>BRD, FRD, PRD &amp; Backlog</h3>
+              <p>Turn ambiguous ideas into developer-ready BRDs, NFRs, INVEST/Gherkin user stories, decision tables &amp; Jira/Confluence roadmaps.</p>
+            </div>
+            <div class="card" data-open="case-study-02-us-healthcare/05-edi-x12-mapping-erd-and-api.md">
+              <span class="card-tag">Integrations &amp; Process</span>
+              <h3>API, X12 &amp; Workflow Mapping</h3>
+              <p>REST API/webhook specs, UHC/Availity &amp; X12 270/271 field mapping, BPMN As-Is/To-Be flows, UML sequence diagrams &amp; ERDs.</p>
+            </div>
+            <div class="card" data-open="06-testing-rollout-and-value-realization/01-uat-test-plan-and-scenarios.md">
+              <span class="card-tag">Execution &amp; Launch</span>
+              <h3>Agile PM, UAT &amp; Training</h3>
+              <p>Sprint ceremonies, RAID/change governance, UAT test plans &amp; scenarios, client demos, SOPs &amp; user onboarding through launch.</p>
+            </div>
+          </div>
 
           <h2 class="section-heading">Six Distinct Case Studies (47 Artifacts)</h2>
           <div class="card-grid-3" style="margin-bottom:24px;">
@@ -989,29 +1074,29 @@
             </div>
           </div>
 
-          <h2 class="section-heading">Quick Interview Routes</h2>
+          <h2 class="section-heading">Quick Review Paths</h2>
           <div class="card-grid-3">
             <div class="card" data-open="01-strategy-and-initiation/01-business-case.md">
-              <span class="card-tag">5-Min Executive Screen</span>
-              <h3>ROI, Trade-Offs & Outcomes</h3>
-              <p>Start with the Business Case ($2.65M CapEx, sensitivity stress tests) and close with the 90-day PIR showing honest variances.</p>
+              <span class="card-tag">5-Min Executive Review</span>
+              <h3>ROI, Trade-Offs &amp; Outcomes</h3>
+              <p>Review the Business Case ($2.65M CapEx, sensitivity stress tests) and 90-day PIR showing honest variances.</p>
             </div>
             <div class="card" data-open="02-requirements-and-product-definition/04-business-rules-and-decision-tables.md">
-              <span class="card-tag">15-Min Technical BA Round</span>
-              <h3>Rules, UML, APIs & Data</h3>
-              <p>Dive into DT-01/DT-02, DSCR truncation (DEC-004), FedNow 504 safety (DEC-005), STM lineage & OpenAPI contracts.</p>
+              <span class="card-tag">Technical BA Deep Dive</span>
+              <h3>Rules, UML, APIs &amp; Data</h3>
+              <p>Explore DT-01/DT-02, DSCR truncation (DEC-004), FedNow 504 safety (DEC-005), STM lineage &amp; OpenAPI contracts.</p>
             </div>
             <div class="card" data-open="05-governance-and-traceability/03-change-request-and-impact-assessment.md">
-              <span class="card-tag">Behavioral & Governance</span>
-              <h3>Change Control & Decisions</h3>
-              <p>Walk through CR-004 (FinCEN BOI flag absorbed with 0-day slip), RAID risks, and the Decision Log.</p>
+              <span class="card-tag">Governance &amp; Change Control</span>
+              <h3>Scope Shifts &amp; Decisions</h3>
+              <p>Inspect CR-004 (FinCEN BOI flag absorbed with 0-day slip), RAID risks, and the Decision Log.</p>
             </div>
           </div>
 
-          <h2 class="section-heading">Explore All 6 Delivery Phases</h2>
+          <h2 class="section-heading">Explore CS1 Delivery Phases (22 Artifacts)</h2>
           <div class="card-grid-2">${phaseCards}</div>
           <p style="font-size:12px;color:var(--text-muted);margin-top:24px;text-align:center;">
-            Disclaimer: <em>Northstar Commercial Bank</em> and <em>InstantPay Shield</em> represent a fictional, sanitized portfolio case study created by Preet Patel for demonstration purposes.
+            Disclaimer: All six portfolio case studies (<em>CS1–CS6</em>) are fictional, sanitized samples created by Preet Patel to demonstrate Senior Business Analysis deliverables. All KPIs inside those case studies are illustrative; verified career outcomes appear in the hero strip above and <em>About &amp; Resume</em>.
           </p>
         `;
 

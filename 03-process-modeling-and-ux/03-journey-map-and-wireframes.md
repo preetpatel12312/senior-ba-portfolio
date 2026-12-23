@@ -82,7 +82,7 @@
 |                          [ Review & Sign Agreement → ]                       |
 +------------------------------------------------------------------------------+
 ```
-* **Dynamic Rail Badge:** Sliding amount from `\$95,000` → `\$120,000` dynamically flips payout badge from **⚡ INSTANT (FedNow)** to **Standard / Same-Day ACH (1–2 business days)** (`BRL-11`, `US-401`).
+* **Dynamic Rail Badge:** Sliding amount from `$95,000` → `$120,000` dynamically flips payout badge from **⚡ INSTANT (FedNow)** to **Standard / Same-Day ACH (1–2 business days)** (`BRL-11`, `US-401`).
 * **Anti-Fraud Guardrail:** Clicking "Change Deposit Account" post-approval triggers **step-up MFA + Dual-Control Verification** (`FR-12`, `BR-13`) and temporarily removes instant-rail eligibility until ownership re-verifies.
 
 ---

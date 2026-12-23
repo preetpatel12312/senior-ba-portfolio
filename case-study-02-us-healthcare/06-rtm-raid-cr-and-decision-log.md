@@ -33,7 +33,7 @@
 * **Requested By:** VP, Revenue Cycle (Sprint 4)
 * **Change:** Add optional **Secondary Insurance (`cob_rank=2`)** capture & sequential primary→secondary eligibility check, plus `COB_CONFLICT` alert when payers disagree on primacy.
 * **Impact Options:**
-  * *Defer to Phase 2:* \$0 now, keeps **~2.1% dual-covered claim denials** (~`\$140K/yr` leakage).
+  * *Defer to Phase 2:* \$0 now, keeps **~2.1% dual-covered claim denials** (~`$140K/yr` leakage).
   * ***Selected — Option B (Lightweight Sequential COB):*** **\$36K** from contingency, **+5 sprint days** (0-day GA slip), additive `cob_rank` column + 1 UAT scenario (`HC-UAT-010`).
   * *Full Automated Coordination & Secondary 837 Claim Splitter:* \$160K, +4 wks (rejected — out of R1.0 scope).
 * **Approval:** VP RevCycle & Privacy Officer signed 2026-04-14.

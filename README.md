@@ -2,7 +2,7 @@
 
 > **Author:** **Preet Patel** — Senior Business Analyst & Project Manager  
 > **Contact:** [preetpatel12312@gmail.com](mailto:preetpatel12312@gmail.com) · [LinkedIn](https://www.linkedin.com/in/preet-patel-018077248) · [GitHub](https://github.com/preetpatel12312) · [Live Portfolio Site](https://preetpatel12312.github.io/senior-ba-portfolio/) · [About & Resume](about/resume.md)  
-> **Disclaimer:** Both *InstantPay Shield* (*Northstar Commercial Bank*) and *CareBridge Verify* (*CareBridge Health*) are fictional, sanitized portfolio case studies created to demonstrate end-to-end Senior Business Analysis deliverables in regulated environments. No proprietary employer, client, or patient/customer data is disclosed.
+> **Disclaimer:** All six portfolio case studies (*CS1: InstantPay Shield*, *CS2: CareBridge Verify*, *CS3: PharmaField IQ*, *CS4: MedAssist Copilot*, *CS5: CoreOps Unified*, and *CS6: PulseOps BI*) are fictional, sanitized demonstrations created to showcase end-to-end Senior Business Analysis deliverables across regulated and enterprise domains. All financial outcomes in those case studies are illustrative projections; no proprietary employer, client, or patient/customer data is disclosed.
 
 ---
 
@@ -91,7 +91,7 @@ Every artifact in this portfolio uses a single, cross-referenced numbering schem
 
 ---
 
-## How to Use This Portfolio in Interviews
+## How to Review This Portfolio (Clients & Hiring Teams)
 1. **Executive / Hiring Manager Screen (5 min):** Walk through [01-business-case.md](01-strategy-and-initiation/01-business-case.md) → [03-post-implementation-review.md](06-testing-rollout-and-value-realization/03-post-implementation-review.md) to show commercial thinking and benefits ownership.
 2. **Product / BA Technical Round (15 min):** Open [04-business-rules-and-decision-tables.md](02-requirements-and-product-definition/04-business-rules-and-decision-tables.md), [02-uml-sequence-and-state-diagrams.md](03-process-modeling-and-ux/02-uml-sequence-and-state-diagrams.md), and [03-api-contract-specification.md](04-data-integration-and-technical-specs/03-api-contract-specification.md) to demonstrate precision on edge cases, policy decoupling, and integration contracts.
 3. **Behavioral / Stakeholder Management:** Reference [03-change-request-and-impact-assessment.md](05-governance-and-traceability/03-change-request-and-impact-assessment.md) and [04-decision-log.md](05-governance-and-traceability/04-decision-log.md) to show how you handle scope shifts, compliance trade-offs, and executive alignment.

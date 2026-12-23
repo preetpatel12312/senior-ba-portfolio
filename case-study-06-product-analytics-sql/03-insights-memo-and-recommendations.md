@@ -16,7 +16,7 @@ Our recent uptick in 90-day logo churn (**12.9% → 14.8%**) is **not** driven b
 Before committing a full engineering quarter, note one honest nuance: *non-technical or low-urgency buyers* are both slower to connect APIs **and** more likely to churn regardless of UX. That is why Bet #1 is gated behind a controlled **A/B experiment (`EXP-014`)** rather than assuming 100% of the 18.9 pp gap is recoverable!
 
 *Conservative uplift model (assuming **50%** causal attribution vs. pure selection bias):*
-* **~320 annual new logos** (`\$14.2K` avg ACV): moving **+14 pp** (`~45` accounts/yr) from `27.4% → 8.5%` churn (`18.9 pp` delta) protects **~8.5 logos** on full attribution, or **~4.2–5 logos (~60K–70K)** purely from first-year signups—scaling to **\$121K–\$260K/yr** when compounding retained renewals & expansion across the `\$6.8M` ARR base.
+* **~320 annual new logos** (`$14.2K` avg ACV): moving **+14 pp** (`~45` accounts/yr) from `27.4% → 8.5%` churn (`18.9 pp` delta) protects **~8.5 logos** on full attribution, or **~4.2–5 logos (~60K–70K)** purely from first-year signups—scaling to **\$121K–\$260K/yr** when compounding retained renewals & expansion across the `$6.8M` ARR base.
 * Plus **~\$130K/yr** support-cost avoidance from cutting `API_AUTH` SLA ticket volume ~30% → **\$250K–\$390K/yr total value**.
 
 ---

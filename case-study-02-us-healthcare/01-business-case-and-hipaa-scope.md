@@ -54,7 +54,7 @@ CareBridge Health handles ~380,000 annual outpatient & telemedicine visits acros
 | **Discount Factor (`1 / 1.10^t`)** | 1.000 | 0.909 | 0.826 | 0.751 |
 | **Present Value (\$K)** | **(\$1,180)** | **\$1,236** | **\$1,702** | **\$1,683** |
 
-*(Wait — let's check exact sum! `-1180 + 1236.36 + 1702.48 + 1682.95 = 3,441.79K`! Good catch — let's report the exact mathematically verified **\$3.44M** Base Case NPV @ 10% across ALL files, including `00-healthcare-overview.md`! We'll verify via PowerShell at the end!)*
+**Base Case 3-Year NPV (@ 10% WACC):** **\$3.44M** *(present values sum to `-1,180 + 1,236.36 + 1,702.48 + 1,682.95 = $3,441.79K`).*
 
 ---
 

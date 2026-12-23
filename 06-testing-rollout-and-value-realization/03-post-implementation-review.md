@@ -46,7 +46,7 @@ InstantPay Shield launched on schedule (Week 36 GA, **\$2.61M actual spend vs. \
 3. **Structured UBO Schema + Evidence Pack** turned a looming regulatory exam headache into a commendation from Internal Audit.
 
 ### Lessons Learned (Honest Gaps)
-1. **Small Credit Union Bank-Link Gap (`\$194` vs `\$185` target):** Roughly 26% of regional applicants bank with small credit unions unsupported by the primary aggregator, driving PDF fallback labor. *Fix:* Add secondary aggregator connector in Phase 2.
+1. **Small Credit Union Bank-Link Gap (`$194` vs `$185` target):** Roughly 26% of regional applicants bank with small credit unions unsupported by the primary aggregator, driving PDF fallback labor. *Fix:* Add secondary aggregator connector in Phase 2.
 2. **Shadow-Check Migration Earlier:** Discovering 148 incomplete free-text UBO notes (`ISS-01`) during Sprint 7 created avoidable Ops crunch. *Lesson:* Profile dirty legacy free-text fields in **Discovery Week 2**, not build phase.
 3. **FedNow Receiver Adoption:** Only 38% of eligible SME checking accounts participated in FedNow; setting explicit borrower UX copy explaining *"Some banks still settle next day"* reduced support tickets by 40%.
 

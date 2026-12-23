@@ -10,9 +10,9 @@
 
 | Rule ID | Formula / Policy | Edge Case Worked Example |
 | :---: | :--- | :--- |
-| `PAY-01` | **Mid-Month Joiner Proration:** `(Monthly Gross / Calendar Days in Month) × Active Paid Days` | Joins **Apr 16** (30-day month, 15 active days), gross `\$6,000` → `(6,000 / 30) × 15 = $3,000.00`. |
-| `PAY-02` | **Unpaid Leave (LWP) Deduction:** `(Monthly Gross / Calendar Days) × LWP Days` | 2 LWP days in 31-day May, gross `\$6,200` → deduction `(6,200 / 31) × 2 = $400.00`. |
-| `PAY-03` | **Hourly Overtime:** `1.0×` up to `40 hrs/wk`; **`1.5×`** hours `40.01–60`; **`2.0×`** public holidays | Works `45 hrs` + `4 holiday hrs` @ `\$20/hr` → `(40×20) + (5×30) + (4×40) = $1,110.00`. |
+| `PAY-01` | **Mid-Month Joiner Proration:** `(Monthly Gross / Calendar Days in Month) × Active Paid Days` | Joins **Apr 16** (30-day month, 15 active days), gross `$6,000` → `(6,000 / 30) × 15 = $3,000.00`. |
+| `PAY-02` | **Unpaid Leave (LWP) Deduction:** `(Monthly Gross / Calendar Days) × LWP Days` | 2 LWP days in 31-day May, gross `$6,200` → deduction `(6,200 / 31) × 2 = $400.00`. |
+| `PAY-03` | **Hourly Overtime:** `1.0×` up to `40 hrs/wk`; **`1.5×`** hours `40.01–60`; **`2.0×`** public holidays | Works `45 hrs` + `4 holiday hrs` @ `$20/hr` → `(40×20) + (5×30) + (4×40) = $1,110.00`. |
 | `PAY-04` | **Night Shift Differential:** `+12%` of base hourly rate for hours worked `22:00–06:00` | Shifts crossing midnight split cleanly by UTC/local timestamp so DST changes don't double-pay/under-pay! |
 | `PAY-05` | **Retroactive Pay Delta:** Backdated promotion effective prior month posts separate **`RETRO_ADJ`** earning line (never overwrites closed pay period). | Closed April locked immutable; May payslip shows `+ $500.00 RETRO_ADJ (Apr)`. |
 | `PAY-06` | **Offboarding Full & Final (F&F):** Accrue prorated unused PTO payout, subtract unreturned IT asset value **only** per signed policy & legal cap. | Laptop unreturned → triggers IT Asset flag before Finance releases F&F. |

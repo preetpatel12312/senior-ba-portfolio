@@ -28,7 +28,7 @@
 | Objective / Metric | Baseline | Target | **90-Day Actual** | Status & Honest Variance |
 | :--- | :---: | :---: | :---: | :--- |
 | Pre-visit Verification Time | 17.8 min | ≤ 15 sec (≥75% auto) | **14 sec (79% auto)** | 🟢 Exceeded (`UHC_DIRECT` hit 99.4% availability) |
-| Eligibility Claim Denial Rate | 14.2% | ≤ 4.0% | **3.1%** | 🟢 Exceeded (saved ~`\$1.08M` annualized run-rate) |
+| Eligibility Claim Denial Rate | 14.2% | ≤ 4.0% | **3.1%** | 🟢 Exceeded (saved ~`$1.08M` annualized run-rate) |
 | Upfront Copay Accuracy | 71% | ≥ 90% | **87.6%** | 🟡 **-2.4 pt gap:** Small regional payers omit `POS 10` telehealth copay overrides; mapped in Phase 2 |
 | HIPAA Audit Findings / Logs | Partial / shared | 0 findings / 100% | **0 findings / 100%** | 🟢 Clean pass; 2 legitimate Break-the-Glass events reviewed within SLA |
 | Clinic / Broker Onboarding | 21 days | ≤ 5 bus. days | **4.6 bus. days** | 🟢 Met (digital BAA gate cut back-and-forth emails 70%) |
